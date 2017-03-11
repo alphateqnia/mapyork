@@ -1,4 +1,4 @@
-from settings.main import *
+from mapyork.settings.main import *
 
 
 # SECURITY WARNING: don't run with debug turned on in production!

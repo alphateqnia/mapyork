@@ -5,6 +5,7 @@
 #Virtualenv
 mapyork_env/
 
+
 #Frontend dirs
 node_modules/
 bower_components
