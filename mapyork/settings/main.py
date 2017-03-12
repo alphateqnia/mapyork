@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'cityster',
     'blog',
     'explorer',
+    'geocity',
     'jobcasa',
     'scout',
 
