@@ -15,3 +15,4 @@ class Tag(models.Model):
         if not self.url: self.url = slugify(self.tag)
         super(Tag,self).save(*args, **kwargs)
 
+

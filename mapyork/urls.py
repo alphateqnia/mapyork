@@ -18,10 +18,10 @@ from django.contrib import admin
 
 urlpatterns = [
     url(r'^admin/', admin.site.urls),
-    #url(r'^blog/', include('blog.urls', namespace="blog")),
-    #url(r'^scout/', include('scout.urls',namespace="scout")),
-    #url(r'^jobcasa/', include('jobcasa.urls', namespace="jobcasa")),
-    #url(r'^geo/', include('geocity.urls', namespace="geocity")),
+    url(r'^blog/', include('blog.urls', namespace="blog")),
+    url(r'^scout/', include('scout.urls',namespace="scout")),
+    url(r'^jobcasa/', include('jobcasa.urls', namespace="jobcasa")),
+    url(r'^geo/', include('geocity.urls', namespace="geocity")),
     url(r'', include('cityster.urls', namespace="cityster")),
-    #url(r'', include('explorer.urls', namespace="explorer")),
+    url(r'', include('explorer.urls', namespace="explorer")),
 ]
