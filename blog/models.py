@@ -78,15 +78,3 @@ class BlogPost(models.Model):
         if self.posted_date:
             self.updated_date = timezone.now()
         super(BlogPost, self).save(*args, **kwargs)
-
-class Tag(models.Model):
-    tag = models.CharField(max_length=50)
-    url = models.SlugField(max_length=70, blank=True)
-
-    def __unicode__(self):
-        return self.tag 
-
-    def save(self, *args, **kwargs):
-        if not self.url: self.url = slugify(self.tag)
-        super(Tag,self).save(*args, **kwargs)
-    
