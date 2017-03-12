@@ -4,6 +4,7 @@ from django.db import models
 from django.contrib.auth.models import User 
 from django.utils.text import slugify 
 from django.utils import timezone 
+from cityster.models import Tag 
 
 # Create your models here.
 class Blogger(models.Model):
@@ -62,7 +63,7 @@ class BlogPost(models.Model):
     title = models.CharField(max_length=100)
     url = models.SlugField(max_length=120, blank=True)
     body = models.TextField(help_text="Enter the text of your blog post here.")
-    #tags = models.ManyToManyField(Tag, related_name="blog_posts")
+    tags = models.ManyToManyField(Tag, related_name="blog_posts")
     posted_date = models.DateTimeField(auto_now_add=True)
     updated_date = models.DateTimeField(default=None, blank=True)
 
