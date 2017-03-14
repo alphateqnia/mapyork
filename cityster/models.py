@@ -28,6 +28,7 @@ class CitySter(models.Model):
     url = models.SlugField(max_length=120, blank=True)
     join_date = models.DateTimeField(auto_now_add=True)
     bio = models.TextField()
+    friends = models.ManyToManyField('self', related_name="friends")
 
     def save(self, *args, **kwargs):
         if not self.url:
@@ -39,6 +40,14 @@ class FriendRequest(models.Model):
     receiver = models.ForeignKey(CitySter, related_name="requests_received")
     date_sent = models.DateTimeField(auto_now_add=True)
     accepted = models.BooleanField(default=False)
+    requests_to_date = models.PositiveIntegerField(default=0)
+
+    def save(self, *args, **kwargs):
+        self.requests_to_date += 1
+        super(FriendRequest, self).save(*args, **kwargs)
+
+    def __unicode__(self):
+        return "Friend Request from %s" % (self.sender.user.get_full_name())
 
 class Feed(models.Model):
     owner = models.OneToOneField(CitySter, related_name="feed")
