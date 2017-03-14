@@ -124,3 +124,6 @@ AUTHENTICATION_BACKENDS = (
     'social_core.backends.LinkedinOAuth2',
     'django.contrib.auth.backends.ModelBackend',
 )
+
+#Python-Social-Auth Settings 
+SOCIAL_AUTH_USER_MODEL = 'auth.User'

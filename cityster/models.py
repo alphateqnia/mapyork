@@ -1,9 +1,14 @@
 from __future__ import unicode_literals
 
-from django.db import models
+from django.contrib.gis.db import models
 from django.utils.text import slugify 
 from django.utils import timezone 
-from django.contrib.auth.models import User 
+from django.conf import settings 
+from django.contrib.auth.models import User
+from django.contrib.contenttypes.models import ContentType 
+from django.contrib.contenttypes.fields import GenericForeignKey
+from mapyork.fields import (ThumbnailImageFieldFile, ThumbnailImageField )
+
 
 # Create your models here.
 class Tag(models.Model):
@@ -55,3 +60,21 @@ class Message(models.Model):
     sender = models.ForeignKey(CitySter, related_name="messages_sent")
     receiver = models.ForeignKey(CitySter, related_name="messages_received")
 
+
+class Comment(models.Model):
+	title = models.CharField(max_length=55, verbose_name="Title")
+	url = models.SlugField(max_length=65, null=True)
+	body = models.TextField(verbose_name="Your Comment")
+	comment_dt = models.DateTimeField(auto_now_add=True, verbose_name="Date Added")
+	commenter = models.ForeignKey(settings.SOCIAL_AUTH_USER_MODEL, editable=False)
+	content_type = models.ForeignKey(ContentType, related_name="comments")
+	object_id = models.PositiveIntegerField()
+	content_object = GenericForeignKey('content_type', 'object_id')
+	point = models.PointField(null=True)
+	objects = models.GeoManager()
+
+	def __unicode__(self):
+		return u"Comment by %s on %s" % (self.commenter, self.content_object)
+
+	def get_absolute_url(self):
+		return "/comments/%s/" % (self.url)
