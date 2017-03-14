@@ -25,10 +25,46 @@ class JobSeeker(models.Model):
         super(JobSeeker, self).save(*args, **kwargs)
 
 class JobPosting(models.Model):
-    slug = models.SlugField(max_length=120, blank=True)
+    url = models.SlugField(max_length=120, blank=True)
     objects = models.GeoManager()
     job_point = models.MultiPointField(default=None, blank=True)
     centroid = models.PointField(default=None, blank=True)
+    job_id = models.PositiveIntegerField()
+    agency = models.CharField(max_length=120, null=True)
+    posting_type = models.CharField(max_length=50)
+    business_title = models.CharField(max_length=150)
+    civil_service_title = models.CharField(max_length=150)
+    num_of_positions = models.PositiveIntegerField(default=1)
+    title_code_no = models.CharField(max_length=15)
+    level = models.CharField(max_length=15)
+    salary_range_from = models.FloatField()
+    salary_range_to = models.FloatField()
+    salary_frequency = models.CharField(max_length=30)
+    work_location = models.CharField(max_length=100, 
+    default=None, blank=True, verbose_name="Work Location")
+    division_work_unit = models.CharField(max_length=200, 
+    verbose_name="Division/Work Unit")
+    job_description = models.TextField(verbose_name="Job Description")
+    minimum_qual_requirements = models.TextField(verbose_name="Minimum Qualification Requirements")
+    preferred_skills = models.TextField(verbose_name="Preferred Skills")
+    additional_information = models.TextField(null=True)
+    to_apply = models.CharField(max_length=200, verbose_name="To Apply")
+    hours_shift = models.CharField(max_length=200)
+    work_location_1 = models.CharField(max_length=200, null=True)
+    recruitment_contact = models.TextField()
+    residency_requirement = models.TextField()
+    posting_date = models.DateTimeField(null=True, blank=True)
+    post_until = models.DateTimeField(null=True, blank=True)
+    posting_updated = models.DateTimeField(null=True, blank=True)
+    process_date = models.DateTimeField(null=True, blank=True)
+
+    def __unicode__(self):
+        return self.business_title
+
+    def save(self, *args, **kwargs):
+        if not self.url:
+            self.url = (self.job_id + " "+ self.business_title)
+        super(JobPosting, self).save(*args,**kwargs)
 
 class JobCart(models.Model):
     owner = models.ForeignKey(JobSeeker, related_name="jobcarts")
