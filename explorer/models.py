@@ -69,7 +69,8 @@ class VisitablePlace(models.Model):
         super(VisitablePlace, self).save(*args, **kwargs)
 
 class Place(models.Model):
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=100, 
+    help_text="Name of this place or landmark.")
     url = models.SlugField(max_length=120, blank=True)
     point = models.PointField(null=True, blank=True)
 
