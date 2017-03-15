@@ -5,6 +5,7 @@ from django.utils import timezone
 from django.utils.text import slugify 
 from django.contrib.auth.models import User 
 from explorer.models import Explorer 
+from geocity.models import Borough
 from geocity.utils import geocode, build_point 
 from django.contrib.gis.geos import Point
 
@@ -58,8 +59,8 @@ class PublicToilet(models.Model):
     name = models.CharField(max_length=150, null=True)
     url = models.SlugField(max_length=170, blank=True)
     location = models.CharField(max_length=200, null=True)
-    open_year_round = models.BooleanField(null=True)
-    handicap_accessible = models.BooleanField(null=True)
+    open_year_round = models.NullBooleanField()
+    handicap_accessible = models.NullBooleanField()
     borough = models.ForeignKey('geocity.Borough',null=True, related_name="public_toilets")
     comments = models.TextField()
     point = models.PointField(null=True)
