@@ -26,9 +26,6 @@ class JobSeeker(models.Model):
 
 class JobPosting(models.Model):
     url = models.SlugField(max_length=120, blank=True)
-    objects = models.GeoManager()
-    job_point = models.MultiPointField(default=None, blank=True)
-    centroid = models.PointField(default=None, blank=True)
     job_id = models.PositiveIntegerField()
     agency = models.CharField(max_length=120, null=True)
     posting_type = models.CharField(max_length=50)
@@ -57,6 +54,9 @@ class JobPosting(models.Model):
     post_until = models.DateTimeField(null=True, blank=True)
     posting_updated = models.DateTimeField(null=True, blank=True)
     process_date = models.DateTimeField(null=True, blank=True)
+    job_point = models.MultiPointField(default=None, blank=True)
+    centroid = models.PointField(default=None, blank=True)
+    objects = models.GeoManager()
 
     def __unicode__(self):
         return self.business_title
