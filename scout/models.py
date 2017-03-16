@@ -49,8 +49,19 @@ class Museum(models.Model):
     """
     An individual NYC Museum 
     """
-    #objects = models.GeoManager()
-    pass 
+    city = models.CharField(max_length=254)
+    name = models.CharField(max_length=254)
+    url = models.SlugField(max_length=270, blank=True)
+    address2 = models.CharField(max_length=254, null=True)
+    tel = models.CharField(max_length=254)
+    zip = models.FloatField()
+    adress1 = models.CharField(max_length=254)
+    m_url = models.URLField(max_length=254, null=True)
+    geom = models.MultiPointField(srid=4326)
+    objects = models.GeoManager()
+
+    def __unicode__(self):
+        return "%s in %s" % (self.name, self.city) 
 
 class PublicToilet(models.Model):
     """
@@ -61,7 +72,9 @@ class PublicToilet(models.Model):
     location = models.CharField(max_length=200, null=True)
     open_year_round = models.NullBooleanField()
     handicap_accessible = models.NullBooleanField()
-    borough = models.ForeignKey('geocity.Borough',null=True, related_name="public_toilets")
+    borough_text = models.CharField(max_length=15, null=True)
+    borough = models.ForeignKey('geocity.Borough',null=True, 
+    related_name="public_toilets")
     comments = models.TextField()
     point = models.PointField(null=True)
     objects = models.GeoManager()
@@ -81,10 +94,42 @@ class PublicToilet(models.Model):
                     self.point = None 
         super(PublicToilet, self).save(*args, **kwargs)
 
+from scout.utils import assign_borough
+
 class CityPark(models.Model):
     """
-    An NYC Park property 
+    An NYC Park property
     """
-    #objects = models.GeoManager()
-    pass 
+    location = models.CharField(max_length=254)
+    communityb = models.CharField(max_length=254)
+    nys_senate = models.CharField(max_length=254)
+    signname = models.CharField(max_length=254)
+    zipcode = models.CharField(max_length=254)
+    us_congres = models.CharField(max_length=254)
+    gispropnum = models.CharField(max_length=254)
+    borough_str = models.CharField(max_length=254)
+    borough = models.ForeignKey(Borough, related_name="parks", null=True)
+    waterfront = models.CharField(max_length=254)
+    nys_assemb = models.CharField(max_length=254)
+    councildis = models.CharField(max_length=254)
+    acres = models.FloatField()
+    typecatego = models.CharField(max_length=254)
+    address = models.CharField(max_length=254)
+    url = models.SlugField(max_length=270, blank=True)
+    geom = models.MultiPolygonField(srid=4326)
+    centroid = models.PointField(null=True)
+    objects = models.GeoManager()
+
+    def __unicode__(self):
+        return "%s: %s" % (self.signname, self.typecatego)
+
+    def save(self, *args, **kwargs):
+        if not self.url:
+            self.url = slugify(self.signname)
+        if self.geom:
+            self.centroid = self.geom.centroid
+        if not self.borough:
+            assign_borough(self)
+        super(CityPark, self).save(*args, **kwargs)
+
 

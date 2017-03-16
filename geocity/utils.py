@@ -12,7 +12,6 @@ def geocode(address):
         print e 
     return coordinates 
 
-
 def reverse_geocode(coords):
     location = None 
     try:
