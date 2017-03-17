@@ -4,4 +4,4 @@ from django.apps import AppConfig
 
 
 class MapcartConfig(AppConfig):
-    name = 'mapcart'
+    name = 'mapstore'

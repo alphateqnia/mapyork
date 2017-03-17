@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'geocity',
     'jobcasa',
     'scout',
+    'mapstore',
 
 ]
 

@@ -30,6 +30,12 @@ class CitySter(models.Model):
     bio = models.TextField()
     friends = models.ManyToManyField('self', related_name="friends")
 
+    def __unicode__(self):
+        return self.user.get_full_name()
+
+    def get_absolute_url(self):
+        return "/%s" % (self.url)
+
     def save(self, *args, **kwargs):
         if not self.url:
             self.url = slugify(self.user.username[:110])
