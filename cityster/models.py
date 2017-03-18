@@ -92,7 +92,7 @@ class Message(models.Model):
 class Comment(models.Model):
     """
     A Comment is a piece of feedback posted on any of the platform's model instances
-    by a registered User.
+    by a registered User. 
     """
     title = models.CharField(max_length=55, verbose_name="Title")
     url = models.SlugField(max_length=65, null=True)
