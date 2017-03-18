@@ -8,6 +8,9 @@ from cityster.models import Tag
 
 # Create your models here.
 class Blogger(models.Model):
+    """
+    A Blogger is a profile model for a User who operates a blog
+    """
     user = models.OneToOneField(User, related_name="blogger")
     join_date = models.DateTimeField(auto_now_add=True)
     bio = models.TextField(max_length=450, verbose_name="About Me")
@@ -23,6 +26,9 @@ class Blogger(models.Model):
 
 
 class Blog(models.Model):
+    """
+    A Blog is a single blog instance operated by a Blogger 
+    """
     name = models.CharField(max_length=100, help_text="Name you wanto give your blog.")
     owner = models.ForeignKey(Blogger, related_name="blogs")
     active = models.BooleanField(default=True)
@@ -40,6 +46,9 @@ class Blog(models.Model):
 
 
 class BlogCategory(models.Model):
+    """
+    A BlogCategory is a content 'section' of a Blog 
+    """
     blog = models.ForeignKey(Blog, related_name="categories")
     title = models.CharField(max_length=100)
     url = models.SlugField(max_length=120, blank=True)
@@ -59,6 +68,9 @@ class BlogCategory(models.Model):
 
 
 class BlogPost(models.Model):
+    """
+    A BlogPost is a single content posting on a Blog
+    """
     category = models.ForeignKey(BlogCategory, related_name="blog_posts")
     title = models.CharField(max_length=100)
     url = models.SlugField(max_length=120, blank=True)
