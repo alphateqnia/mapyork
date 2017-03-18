@@ -67,7 +67,7 @@ class Store(models.Model):
                 self.point = self.location.centroid
         super(Store, self).save(*args, **kwargs)
 
-class MapCart(models.Model):
+class ShoppingCart(models.Model):
     """
     Model of a 'Shopping Cart' to hold items a buyer intends to purchase
     """
@@ -93,7 +93,7 @@ class MapCart(models.Model):
                 self.net_total = self.gross_total * coupon_obj.value
             except Exception, e:
                 self.net_total = self.gross_total
-        super(MapCart, self).save(*args, **kwargs)
+        super(ShoppingCart, self).save(*args, **kwargs)
 
 class Product(models.Model):
     name = models.CharField(max_length=100)

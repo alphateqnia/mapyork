@@ -1,5 +1,5 @@
 from django.contrib.gis import admin
-from mapstore.models import (Seller, Store, MapCart, Product, Coupon)
+from mapstore.models import (Seller, Store, ShoppingCart, Product, Coupon)
 # Register your models here.
 
 class SellerAdmin(admin.ModelAdmin):
@@ -14,9 +14,9 @@ class StoreAdmin(admin.OSMGeoAdmin):
     """
     fields = []
 
-class MapCartAdmin(admin.ModelAdmin):
+class ShoppingCartAdmin(admin.ModelAdmin):
     """
-    class to provide an admin interface for the MapStore's MapCart objects.
+    class to provide an admin interface for the MapStore's ShoppingCart objects.
     """
     fields = []
 
@@ -34,6 +34,6 @@ class CouponAdmin(admin.ModelAdmin):
 
 admin.site.register(Seller, SellerAdmin)
 admin.site.register(Store, StoreAdmin)
-admin.site.register(MapCart, MapCartAdmin)
+admin.site.register(ShoppingCart, ShoppingCartAdmin)
 admin.site.register(Product, ProductAdmin)
 admin.site.register(Coupon, CouponAdmin)
