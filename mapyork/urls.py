@@ -15,8 +15,10 @@ Including another URLconf
 """
 from django.conf.urls import url, include 
 from django.contrib import admin
+from cityster.views import api_home
 
 urlpatterns = [
+    url(r'^api/', api_home, name="api"),
     url(r'^admin/', admin.site.urls),
     url(r'^blog/', include('blog.urls', namespace="blog")),
     url(r'^scout/', include('scout.urls',namespace="scout")),
