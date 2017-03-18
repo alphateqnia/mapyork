@@ -35,7 +35,7 @@ class Seller(models.Model):
 
 class Store(models.Model):
     """
-    Model to represent an single MapCart Store owned by a Seller
+    Model to represent a single MapCart Store owned by a Seller
     """
     owner = models.ForeignKey(Seller, related_name="stores")
     name = models.CharField(max_length=100)
@@ -96,6 +96,9 @@ class ShoppingCart(models.Model):
         super(ShoppingCart, self).save(*args, **kwargs)
 
 class Product(models.Model):
+    """
+    A Product is an item for sale in a Store 
+    """
     name = models.CharField(max_length=100)
     store = models.ForeignKey(Store, related_name="products")
     url = models.SlugField(max_length=120, blank=True)
