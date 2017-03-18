@@ -52,9 +52,10 @@ class FriendRequest(models.Model):
     """
     sender = models.ForeignKey(CitySter, related_name="requests_sent")
     receiver = models.ForeignKey(CitySter, related_name="requests_received")
+    message = models.TextField(max_length=200)
     date_sent = models.DateTimeField(auto_now_add=True)
     accepted = models.BooleanField(default=False)
-    requests_to_date = models.PositiveIntegerField(default=0)
+    requests_to_date = models.PositiveIntegerField(default=0, editable=False)
 
     def save(self, *args, **kwargs):
         self.requests_to_date += 1
@@ -68,7 +69,6 @@ class Feed(models.Model):
     A Feed is a container for a CitySter's 'status updates'.
     """
     owner = models.OneToOneField(CitySter, related_name="feed")
-    
 
 class StatusUpdate(models.Model):
     """
@@ -77,6 +77,10 @@ class StatusUpdate(models.Model):
     feed = models.ForeignKey(Feed, related_name="status_updates")
     body = models.TextField(max_length=300)
     pub_date = models.DateTimeField(auto_now_add=True)
+    public = models.BooleanField(default=False)
+
+    def __unicode__(self):
+        return "Status Update by %s on %s" % (self.feed.owner.user.username, self.pub_date)
 
 class Message(models.Model):
     """
