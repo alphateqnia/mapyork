@@ -75,7 +75,10 @@ class MapCart(models.Model):
     items = models.ManyToManyField("Product", related_name="carts")
     shopper = models.ForeignKey(CitySter, related_name="carts")
     created_date = models.DateTimeField(auto_now_add=True)
-    delete = models.BooleanField(default=False)
+    settled = models.BooleanField(default=False)
+    gross_total = models.FloatField(verbose_name="Total")
+    net_total = models.FloatField(verbose_name="Order Total", null=True)
+    coupon = models.CharField(max_length=50, null=True)
 
     def __unicode__(self):
         return (self.name, self.shopper.get_absolute_url())
@@ -83,10 +86,14 @@ class MapCart(models.Model):
     def save(self, *args, **kwargs):
         if not self.url:
             self.name = "%s's shopping cart" % (self.shopper.user.username)
-        if self.delete:
-            return self.delete()
+        if self.coupon:
+            from mapstore.models import Coupon
+            try:
+                coupon_obj = Coupon.objects.get(code=self.coupon)
+                self.net_total = self.gross_total * coupon_obj.value
+            except Exception, e:
+                self.net_total = self.gross_total
         super(MapCart, self).save(*args, **kwargs)
-
 
 class Product(models.Model):
     name = models.CharField(max_length=100)
@@ -127,7 +134,7 @@ class Coupon(models.Model):
     """
     Represents a 'Coupon' or 'Discount Code' that shoppers can use for discounts on a Product's price
     """
-    name = models.CharField(max_length=10)
+    code = models.CharField(max_length=10)
     url = models.SlugField(max_length=15, blank=True)
     value = models.DecimalField(max_digits=3, decimal_places=2)
     date_added = models.DateTimeField(auto_now_add=True)
@@ -135,11 +142,11 @@ class Coupon(models.Model):
     valid = models.BooleanField(default=True)
 
     def __unicode__(self):
-        return "%s: %s %s" % (self.name, self.value, self.valid)
+        return "%s: %s %s" % (self.code, self.value, self.valid)
     
     def save(self, *args, **kwargs):
         if not self.url:
-            self.url = slugify(self.name)
+            self.url = slugify(self.code)
         if self.pk:
             self.last_used = timezone.now()
         super(Coupon, self).save(*args, **kwargs)

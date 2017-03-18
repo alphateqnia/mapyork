@@ -4,7 +4,7 @@ from django.contrib.gis.db import models
 from django.utils import timezone 
 from django.utils.text import slugify 
 from django.contrib.auth.models import User 
-from explorer.models import Explorer 
+#from explorer.models import Explorer 
 from geocity.models import Borough
 from geocity.utils import geocode, build_point 
 from django.contrib.gis.geos import Point
