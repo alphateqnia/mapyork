@@ -95,18 +95,18 @@ class Comment(models.Model):
     by a registered User.
     """
     title = models.CharField(max_length=55, verbose_name="Title")
-	url = models.SlugField(max_length=65, null=True)
-	body = models.TextField(verbose_name="Your Comment")
-	comment_dt = models.DateTimeField(auto_now_add=True, verbose_name="Date Added")
-	commenter = models.ForeignKey(settings.SOCIAL_AUTH_USER_MODEL, editable=False)
-	content_type = models.ForeignKey(ContentType, related_name="comments")
-	object_id = models.PositiveIntegerField()
-	content_object = GenericForeignKey('content_type', 'object_id')
-	point = models.PointField(null=True)
-	objects = models.GeoManager()
-
-	def __unicode__(self):
+    url = models.SlugField(max_length=65, null=True)
+    body = models.TextField(verbose_name="Your Comment")
+    comment_dt = models.DateTimeField(auto_now_add=True, verbose_name="Date Added")
+    commenter = models.ForeignKey(settings.SOCIAL_AUTH_USER_MODEL, editable=False)
+    content_type = models.ForeignKey(ContentType, related_name="comments")
+    object_id = models.PositiveIntegerField()
+    content_object = GenericForeignKey('content_type', 'object_id')
+    point = models.PointField(null=True)
+    objects = models.GeoManager()
+    
+    def __unicode__(self):
 		return u"Comment by %s on %s" % (self.commenter, self.content_object)
-
-	def get_absolute_url(self):
+        
+    def get_absolute_url(self):
 		return "/comments/%s/" % (self.url)
