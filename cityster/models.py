@@ -12,6 +12,9 @@ from mapyork.fields import (ThumbnailImageFieldFile, ThumbnailImageField )
 
 # Create your models here.
 class Tag(models.Model):
+    """
+    A Tag that could be used with or more models instances/objects on the MapYork platform's apps
+    """
     tag = models.CharField(max_length=50)
     url = models.SlugField(max_length=70, blank=True)
 
@@ -22,8 +25,10 @@ class Tag(models.Model):
         if not self.url: self.url = slugify(self.tag)
         super(Tag,self).save(*args, **kwargs)
 
-
 class CitySter(models.Model):
+    """
+    A CitySter is a Profile model representing a User of the MapYork Cityster social network.
+    """
     user = models.OneToOneField(User, related_name="cityster")
     url = models.SlugField(max_length=120, blank=True)
     join_date = models.DateTimeField(auto_now_add=True)
@@ -42,6 +47,9 @@ class CitySter(models.Model):
         super(CitySter, self).save(*args, **kwargs)
 
 class FriendRequest(models.Model):
+    """
+    A FriendRequest is a request sent by one CitySter to another to connect on the social network.
+    """
     sender = models.ForeignKey(CitySter, related_name="requests_sent")
     receiver = models.ForeignKey(CitySter, related_name="requests_received")
     date_sent = models.DateTimeField(auto_now_add=True)
@@ -56,19 +64,24 @@ class FriendRequest(models.Model):
         return "Friend Request from %s" % (self.sender.user.get_full_name())
 
 class Feed(models.Model):
+    """
+    A Feed is a container for a CitySter's 'status updates'.
+    """
     owner = models.OneToOneField(CitySter, related_name="feed")
     
 
 class StatusUpdate(models.Model):
+    """
+    A StatusUpdate is a single instance of a posting by a CitySter on his/her social network Feed
+    """
     feed = models.ForeignKey(Feed, related_name="status_updates")
     body = models.TextField(max_length=300)
     pub_date = models.DateTimeField(auto_now_add=True)
 
-"""
-class Comment(models.Model):
-    pass 
-"""
 class Message(models.Model):
+    """
+    A Message is piece of text one CitySter sends to another, which is only visible to the reciever.
+    """
     title = models.CharField(max_length=120)
     body = models.TextField(max_length=400)
     send_date = models.DateTimeField(auto_now_add=True)
@@ -77,7 +90,11 @@ class Message(models.Model):
 
 
 class Comment(models.Model):
-	title = models.CharField(max_length=55, verbose_name="Title")
+    """
+    A Comment is a piece of feedback posted on any of the platform's model instances
+    by a registered User.
+    """
+    title = models.CharField(max_length=55, verbose_name="Title")
 	url = models.SlugField(max_length=65, null=True)
 	body = models.TextField(verbose_name="Your Comment")
 	comment_dt = models.DateTimeField(auto_now_add=True, verbose_name="Date Added")
