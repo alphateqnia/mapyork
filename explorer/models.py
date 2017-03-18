@@ -4,7 +4,10 @@ from django.contrib.gis.db import models
 from django.contrib.auth.models import User 
 from django.utils import timezone
 from django.utils.text import slugify 
+from django.contrib.contenttypes.models import ContentType 
+from django.contrib.contenttypes.fields import GenericForeignKey
 from geocity.models import Address 
+
 
 # Create your models here.
 
@@ -25,6 +28,9 @@ class Explorer(models.Model):
         super(Explorer, self).save(*args, **kwargs)
 
 class VisitList(models.Model):
+    """
+    A VisitList is a 'Wish List' or list of places an Explorer wants to visit.
+    """
     owner = models.ForeignKey(Explorer, related_name="visitlists")
     name = models.CharField(max_length=100)
     desc = models.TextField(max_length=200, verbose_name="Description",
@@ -46,10 +52,17 @@ class VisitList(models.Model):
         super(VisitList, self).save(*args, **kwargs)
 
 class VisitablePlace(models.Model):
+    """
+    A VisitablePlace is a versatile model that encompasses any MapYork geo Feature (model)
+    that a User/Explorer wants to visit or add to a VisitList. Uses the django.contrib.contenttype models.
+    """
     title = models.CharField(max_length=100)
     url = models.SlugField(max_length=120, blank=True)
     address = models.ForeignKey(Address, related_name="visitlists", null=True)
-    place = models.ForeignKey("Place", null=True, related_name="visitlists")
+    content_type = models.ForeignKey(ContentType)
+    object_id = models.PositiveIntegerField()
+    content_object = GenericForeignKey('content_type','object_id')
+    #place = models.ForeignKey("Place", null=True, related_name="visitlists")
     location_point = models.PointField(null=True, blank=True)
     date_added = models.DateTimeField(auto_now_add=True, 
     verbose_name="Date Added")
