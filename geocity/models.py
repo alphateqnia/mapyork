@@ -44,7 +44,8 @@ class Address(models.Model):
     residents = models.ManyToManyField(GeoSter, related_name="addresses")
     full_address = models.CharField(max_length=130, verbose_name="Full Address",
     help_text="Enter full address including borough and zip code, if known.")
-    point = models.MultiPointField(null=True, blank=True)
+    points = models.MultiPointField(null=True, blank=True)
+    centroid = models.PointField(null=True)
     url = models.SlugField(max_length=150, blank=True)
     objects = models.GeoManager()
 
@@ -56,6 +57,11 @@ class Address(models.Model):
             self.url = slugify(self.full_address)[:150]
         if not self.point:
             self.point = geocode(self.full_address)
+        if not self.centroid:
+            try:
+                self.centroid = self.points.centroid
+            except Exception, e:
+                self.centroid = None
         super(Address, self).save(*args, **kwargs)
 
 

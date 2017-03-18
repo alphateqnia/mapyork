@@ -22,4 +22,3 @@ class PlaceSerializer(serializers.HyperlinkedModelSerializer):
         fields = ('name','url','point')
 
 
-
