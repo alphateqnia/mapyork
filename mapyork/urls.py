@@ -17,8 +17,14 @@ from django.conf.urls import url, include
 from django.contrib import admin
 from cityster.views import api_home
 
+#Import all the api routers from the various MapYork apps' APIs
+from blog.api.urls import blog_api_router
+
+
 urlpatterns = [
     url(r'^api/', api_home, name="api"),
+    url(r'^api/', include(blog_api_router.urls, namespace="blog_api")),
+    url(r'^api-auth/$', include('rest_framework.urls', namespace="rest_framework")),
     url(r'^admin/', admin.site.urls),
     url(r'^blog/', include('blog.urls', namespace="blog")),
     url(r'^scout/', include('scout.urls',namespace="scout")),
