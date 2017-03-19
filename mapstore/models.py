@@ -143,6 +143,7 @@ class Coupon(models.Model):
     date_added = models.DateTimeField(auto_now_add=True)
     last_used = models.DateTimeField(null=True)
     valid = models.BooleanField(default=True)
+    num_used = models.PositiveIntegerField(default=0)
 
     def __unicode__(self):
         return "%s: %s %s" % (self.code, self.value, self.valid)

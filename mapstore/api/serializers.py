@@ -13,4 +13,17 @@ class StoreSerializer(serializers.HyperlinkedModelSerializer):
         fields = ('owner','name','url','desc','location','centroid')
 
 
+class ShoppingCartSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = ShoppingCart
+        fields = ('name','items','shopper','settled','gross_total','net_total','coupon')
+
+class ProductSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Product 
+        fields = ()
+
+
+
+
 
