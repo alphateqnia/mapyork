@@ -141,9 +141,9 @@ class Coupon(models.Model):
     url = models.SlugField(max_length=15, blank=True)
     value = models.DecimalField(max_digits=3, decimal_places=2)
     date_added = models.DateTimeField(auto_now_add=True)
-    last_used = models.DateTimeField(null=True)
+    last_used = models.DateTimeField(null=True, editable=False)
     valid = models.BooleanField(default=True)
-    num_used = models.PositiveIntegerField(default=0)
+    num_used = models.PositiveIntegerField(default=0, editable=False)
 
     def __unicode__(self):
         return "%s: %s %s" % (self.code, self.value, self.valid)

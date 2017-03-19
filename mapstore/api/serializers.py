@@ -21,7 +21,13 @@ class ShoppingCartSerializer(serializers.HyperlinkedModelSerializer):
 class ProductSerializer(serializers.HyperlinkedModelSerializer):
     class Meta:
         model = Product 
-        fields = ()
+        fields = ('name','store','url','details','price','quantity','sold_out','purchased')
+
+class CouponSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = Coupon 
+        fields = ('code','url','value','valid')
+
 
 
 
