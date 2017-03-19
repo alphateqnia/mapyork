@@ -45,7 +45,7 @@ class Store(models.Model):
     created_date = models.DateTimeField(auto_now_add=True)
     last_updated = models.DateTimeField(null=True, editable=False)
     location = models.MultiPointField(null=True)
-    point = models.PointField(null=True)
+    centroid = models.PointField(null=True)
     objects = models.GeoManager()
 
     def __unicode__(self):
@@ -62,9 +62,9 @@ class Store(models.Model):
             self.url = slugify(self.name)
         if self.created_date:
             self.last_updated = timezone.now()
-        if not self.point:
+        if not self.centroid:
             if self.location:
-                self.point = self.location.centroid
+                self.centroid = self.location.centroid
         super(Store, self).save(*args, **kwargs)
 
 class ShoppingCart(models.Model):
