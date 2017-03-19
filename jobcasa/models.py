@@ -8,6 +8,9 @@ from geocity.models import Borough
 
 # Create your models here.
 class JobSeeker(models.Model):
+    """
+    Profile model representing a User who is looking for jobs
+    """
     user = models.OneToOneField(User, related_name="jobseeker")
     url = models.SlugField(max_length=120, blank=True)
     bio = models.TextField(max_length=400, verbose_name="Looking For",
@@ -25,6 +28,10 @@ class JobSeeker(models.Model):
         super(JobSeeker, self).save(*args, **kwargs)
 
 class JobPosting(models.Model):
+    """
+    Model representing a job posting on the official NYC website
+    as made available through its Open Data portal
+    """
     url = models.SlugField(max_length=120, blank=True)
     job_id = models.PositiveIntegerField()
     agency = models.CharField(max_length=120, null=True)
@@ -67,6 +74,10 @@ class JobPosting(models.Model):
         super(JobPosting, self).save(*args,**kwargs)
 
 class JobCart(models.Model):
+    """
+    A Job Cart is an ' item holder' (akin to a shopping cart)
+    where a JobSeeker can add jobs that he is interested in.
+    """
     owner = models.ForeignKey(JobSeeker, related_name="jobcarts")
     name = models.CharField(max_length=100, 
     help_text="Give an identifying name for your own use.")
@@ -84,4 +95,3 @@ class JobCart(models.Model):
             self.url = slugify(self.name)
         super(JobCart, self).save(*args, **kwargs)
 
-    
