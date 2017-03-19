@@ -132,4 +132,3 @@ class CityPark(models.Model):
             assign_borough(self)
         super(CityPark, self).save(*args, **kwargs)
 
-
