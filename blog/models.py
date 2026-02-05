@@ -11,7 +11,7 @@ class Blogger(models.Model):
     """
     A Blogger is a profile model for a User who operates a blog
     """
-    user = models.OneToOneField(User, related_name="blogger")
+    user = models.OneToOneField(User, related_name="blogger", on_delete=models.CASCADE)
     join_date = models.DateTimeField(auto_now_add=True)
     bio = models.TextField(max_length=450, verbose_name="About Me")
     url = models.SlugField(max_length=120, blank=True)
@@ -30,7 +30,7 @@ class Blog(models.Model):
     A Blog is a single blog instance operated by a Blogger 
     """
     name = models.CharField(max_length=100, help_text="Name you wanto give your blog.")
-    owner = models.ForeignKey(Blogger, related_name="blogs")
+    owner = models.ForeignKey(Blogger, related_name="blogs", on_delete=models.CASCADE)
     active = models.BooleanField(default=True)
     url = models.SlugField(max_length=120, blank=True)
     desc = models.TextField(verbose_name="Description")
@@ -49,7 +49,7 @@ class BlogCategory(models.Model):
     """
     A BlogCategory is a content 'section' of a Blog 
     """
-    blog = models.ForeignKey(Blog, related_name="categories")
+    blog = models.ForeignKey(Blog, related_name="categories", on_delete=models.CASCADE)
     title = models.CharField(max_length=100)
     url = models.SlugField(max_length=120, blank=True)
     created_date = models.DateTimeField(auto_now=True)
@@ -71,7 +71,7 @@ class BlogPost(models.Model):
     """
     A BlogPost is a single content posting on a Blog
     """
-    category = models.ForeignKey(BlogCategory, related_name="blog_posts")
+    category = models.ForeignKey(BlogCategory, related_name="blog_posts", on_delete=models.CASCADE)
     title = models.CharField(max_length=100)
     url = models.SlugField(max_length=120, blank=True)
     body = models.TextField(help_text="Enter the text of your blog post here.")
