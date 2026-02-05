@@ -29,7 +29,11 @@ class CitySter(models.Model):
     """
     A CitySter is a Profile model representing a User of the MapYork Cityster social network.
     """
-    user = models.OneToOneField(User, related_name="cityster")
+    user = models.OneToOneField(
+        User, 
+        related_name="cityster",
+        on_delete=models.CASCADE
+        )
     url = models.SlugField(max_length=120, blank=True)
     join_date = models.DateTimeField(auto_now_add=True)
     bio = models.TextField()
@@ -50,8 +54,8 @@ class FriendRequest(models.Model):
     """
     A FriendRequest is a request sent by one CitySter to another to connect on the social network.
     """
-    sender = models.ForeignKey(CitySter, related_name="requests_sent")
-    receiver = models.ForeignKey(CitySter, related_name="requests_received")
+    sender = models.ForeignKey(CitySter, related_name="requests_sent", on_delete=models.CASCADE)
+    receiver = models.ForeignKey(CitySter, related_name="requests_received", on_delete=models.CASCADE)
     message = models.TextField(max_length=200)
     date_sent = models.DateTimeField(auto_now_add=True)
     accepted = models.BooleanField(default=False)
@@ -68,13 +72,13 @@ class Feed(models.Model):
     """
     A Feed is a container for a CitySter's 'status updates'.
     """
-    owner = models.OneToOneField(CitySter, related_name="feed")
+    owner = models.OneToOneField(CitySter, related_name="feed", on_delete=models.CASCADE)
 
 class StatusUpdate(models.Model):
     """
     A StatusUpdate is a single instance of a posting by a CitySter on his/her social network Feed
     """
-    feed = models.ForeignKey(Feed, related_name="status_updates")
+    feed = models.ForeignKey(Feed, related_name="status_updates", on_delete=models.CASCADE)
     body = models.TextField(max_length=300)
     pub_date = models.DateTimeField(auto_now_add=True)
     public = models.BooleanField(default=False)
@@ -89,8 +93,8 @@ class Message(models.Model):
     title = models.CharField(max_length=120)
     body = models.TextField(max_length=400)
     send_date = models.DateTimeField(auto_now_add=True)
-    sender = models.ForeignKey(CitySter, related_name="messages_sent")
-    receiver = models.ForeignKey(CitySter, related_name="messages_received")
+    sender = models.ForeignKey(CitySter, related_name="messages_sent", on_delete=models.CASCADE)
+    receiver = models.ForeignKey(CitySter, related_name="messages_received", on_delete=models.CASCADE)
 
 
 class Comment(models.Model):
@@ -102,15 +106,15 @@ class Comment(models.Model):
     url = models.SlugField(max_length=65, null=True)
     body = models.TextField(verbose_name="Your Comment")
     comment_dt = models.DateTimeField(auto_now_add=True, verbose_name="Date Added")
-    commenter = models.ForeignKey(settings.SOCIAL_AUTH_USER_MODEL, editable=False)
-    content_type = models.ForeignKey(ContentType, related_name="comments")
+    commenter = models.ForeignKey(settings.SOCIAL_AUTH_USER_MODEL, editable=False, on_delete=models.CASCADE)
+    content_type = models.ForeignKey(ContentType, related_name="comments", on_delete=models.CASCADE)
     object_id = models.PositiveIntegerField()
     content_object = GenericForeignKey('content_type', 'object_id')
     point = models.PointField(null=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
     
     def __unicode__(self):
-		return u"Comment by %s on %s" % (self.commenter, self.content_object)
+        return u"Comment by %s on %s" % (self.commenter, self.content_object)
         
     def get_absolute_url(self):
-		return "/comments/%s/" % (self.url)
+        return "/comments/%s/" % (self.url)

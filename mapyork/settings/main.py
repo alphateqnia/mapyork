@@ -33,7 +33,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.gis',
     'rest_framework',
-    'social_django',
+    # 'social_django',
     'cityster',
     'blog',
     'explorer',
