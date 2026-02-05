@@ -15,7 +15,7 @@ class Explorer(models.Model):
     """
     Profile Model for the platform's 'Explorer' app.
     """
-    user = models.OneToOneField(User, related_name="explorer")
+    user = models.OneToOneField(User, related_name="explorer", on_delete=models.CASCADE)
     signup_date = models.DateTimeField(auto_now_add=True)
     url = models.SlugField(max_length=120, blank=True)
     
@@ -31,7 +31,7 @@ class VisitList(models.Model):
     """
     A VisitList is a 'Wish List' or list of places an Explorer wants to visit.
     """
-    owner = models.ForeignKey(Explorer, related_name="visitlists")
+    owner = models.ForeignKey(Explorer, related_name="visitlists", on_delete=models.CASCADE)
     name = models.CharField(max_length=100)
     desc = models.TextField(max_length=200, verbose_name="Description",
     help_text="Add some notes to help you remember what this VisitList is for.")
@@ -58,8 +58,8 @@ class VisitablePlace(models.Model):
     """
     title = models.CharField(max_length=100)
     url = models.SlugField(max_length=120, blank=True)
-    address = models.ForeignKey(Address, related_name="visitlists", null=True)
-    content_type = models.ForeignKey(ContentType)
+    address = models.ForeignKey(Address, related_name="visitlists", null=True, on_delete=models.CASCADE)
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE)
     object_id = models.PositiveIntegerField()
     content_object = GenericForeignKey('content_type','object_id')
     #place = models.ForeignKey("Place", null=True, related_name="visitlists")
