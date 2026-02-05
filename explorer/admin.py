@@ -5,14 +5,14 @@ from explorer.models import (Explorer, VisitList, VisitablePlace, Place)
 class ExplorerAdmin(admin.ModelAdmin):
     fields = []
 
-class VisitListAdmin(admin.OSMGeoAdmin):
+class VisitListAdmin(admin.GISModelAdmin):
     fields = [] 
 
-class VisitablePlaceAdmin(admin.OSMGeoAdmin):
+class VisitablePlaceAdmin(admin.GISModelAdmin):
     fields = []
 
 
-class PlaceAdmin(admin.OSMGeoAdmin):
+class PlaceAdmin(admin.GISModelAdmin):
     fields = []
 
 admin.site.register(Explorer, ExplorerAdmin)

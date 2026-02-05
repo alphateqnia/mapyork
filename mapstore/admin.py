@@ -8,7 +8,7 @@ class SellerAdmin(admin.ModelAdmin):
     """
     fields = []
 
-class StoreAdmin(admin.OSMGeoAdmin):
+class StoreAdmin(admin.GISModelAdmin):
     """
     class to represent the admin interface for the MapStore's Store objects
     """

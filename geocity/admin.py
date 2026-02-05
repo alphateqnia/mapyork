@@ -5,10 +5,10 @@ from geocity.models import (GeoSter, Borough, Address)
 class GeoSterAdmin(admin.ModelAdmin):
     fields = []
 
-class BoroughAdmin(admin.OSMGeoAdmin):
+class BoroughAdmin(admin.GISModelAdmin):
     fields = []
 
-class AddressAdmin(admin.OSMGeoAdmin):
+class AddressAdmin(admin.GISModelAdmin):
     fields = []
 
 admin.site.register(GeoSter, GeoSterAdmin)

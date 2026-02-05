@@ -5,7 +5,7 @@ from  jobcasa.models import JobSeeker, JobPosting, JobCart
 class JobSeekerAdmin(admin.ModelAdmin):
     fields = []
 
-class JobPostingAdmin(admin.OSMGeoAdmin):
+class JobPostingAdmin(admin.GISModelAdmin):
     fields = []
 
 class JobCartAdmin(admin.ModelAdmin):
