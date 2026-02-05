@@ -15,7 +15,7 @@ class WiFiSpot(models.Model):
     Model representing an individual WiFi spot in NYC.
     """
     object_id = models.PositiveIntegerField()
-    borough = models.ForeignKey(Borough,related_name="wifi_spots", null=True)
+    borough = models.ForeignKey(Borough,related_name="wifi_spots", null=True, on_delete=models.CASCADE)
     type = models.CharField(max_length=50, null=True)
     provider = models.CharField(max_length=100, null=True)
     name = models.CharField(max_length=150)
@@ -33,7 +33,7 @@ class WiFiSpot(models.Model):
     sourceid = models.PositiveIntegerField(null=True)
     location_lat_long = models.CharField(max_length=50, null=True)
     point = models.PointField(null=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return "%s at %s" % (self.ssid, self.location)
@@ -58,7 +58,7 @@ class Museum(models.Model):
     adress1 = models.CharField(max_length=254)
     m_url = models.URLField(max_length=254, null=True)
     geom = models.MultiPointField(srid=4326)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return "%s in %s" % (self.name, self.city) 
@@ -73,11 +73,15 @@ class PublicToilet(models.Model):
     open_year_round = models.NullBooleanField()
     handicap_accessible = models.NullBooleanField()
     borough_text = models.CharField(max_length=15, null=True)
-    borough = models.ForeignKey('geocity.Borough',null=True, 
-    related_name="public_toilets")
+    borough = models.ForeignKey(
+        'geocity.Borough',
+         null=True, 
+         related_name="public_toilets",
+         on_delete=models.CASCADE
+    )
     comments = models.TextField()
     point = models.PointField(null=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return "Toilet: %s in %s" % (self.name, self.borough.name)
@@ -89,8 +93,8 @@ class PublicToilet(models.Model):
             if self.location:
                 try:
                     self.point = geocode(self.location)
-                except Exception, e:
-                    print e 
+                except (Exception, e):
+                    print(e) 
                     self.point = None 
         super(PublicToilet, self).save(*args, **kwargs)
 
@@ -108,7 +112,7 @@ class CityPark(models.Model):
     us_congres = models.CharField(max_length=254)
     gispropnum = models.CharField(max_length=254)
     borough_str = models.CharField(max_length=254)
-    borough = models.ForeignKey(Borough, related_name="parks", null=True)
+    borough = models.ForeignKey(Borough, related_name="parks", null=True, on_delete=models.CASCADE)
     waterfront = models.CharField(max_length=254)
     nys_assemb = models.CharField(max_length=254)
     councildis = models.CharField(max_length=254)
@@ -118,7 +122,7 @@ class CityPark(models.Model):
     url = models.SlugField(max_length=270, blank=True)
     geom = models.MultiPolygonField(srid=4326)
     centroid = models.PointField(null=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return "%s: %s" % (self.signname, self.typecatego)
