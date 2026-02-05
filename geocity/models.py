@@ -9,8 +9,8 @@ from geocity.utils import geocode, reverse_geocode
 # Create your models here.
 
 class GeoSter(models.Model):
-    user = models.OneToOneField(User, related_name="geoster")
-    home_borough = models.ForeignKey("Borough", related_name="residents")
+    user = models.OneToOneField(User, related_name="geoster", on_delete=models.CASCADE)
+    home_borough = models.ForeignKey("Borough", related_name="residents", on_delete=models.CASCADE)
     join_date = models.DateTimeField(auto_now_add=True)
     url = models.SlugField(max_length=100, blank=True)
 
@@ -27,7 +27,7 @@ class Borough(models.Model):
     url = models.SlugField(max_length=120, blank=True)
     geom = models.MultiPolygonField(default=None, blank=True)
     centroid = models.PointField(null=True, blank=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return self.name 
@@ -47,7 +47,7 @@ class Address(models.Model):
     points = models.MultiPointField(null=True, blank=True)
     centroid = models.PointField(null=True)
     url = models.SlugField(max_length=150, blank=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return self.full_address 
@@ -60,7 +60,7 @@ class Address(models.Model):
         if not self.centroid:
             try:
                 self.centroid = self.points.centroid
-            except Exception, e:
+            except (Exception, e):
                 self.centroid = None
         super(Address, self).save(*args, **kwargs)
 

@@ -6,19 +6,19 @@ def geocode(address):
     """
     coordinates = None 
     try:
-        print coordinates 
+        print(coordinates) 
         # do stuff here
-    except Exception, e:
-        print e 
+    except (Exception, e):
+        print(e) 
     return coordinates 
 
 def reverse_geocode(coords):
     location = None 
     try:
-        print ""
+        print("")
         #reverse geocde here 
-    except Excepttion, e:
-        print e
+    except (Exception, e):
+        print(e)
     return location 
 
 
@@ -30,5 +30,5 @@ def build_point(lon, lat):
     try:
         point = Point(lon, lat)
         return point
-    except Exception, e:
+    except (Exception, e):
         return None
