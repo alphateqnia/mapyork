@@ -12,10 +12,10 @@ class Seller(models.Model):
     """
     Model to represent a user who sells items on the MapStore of the MapYork platform
     """
-    user = models.OneToOneField(User, related_name="seller")
+    user = models.OneToOneField(User, related_name="seller", on_delete=models.CASCADE)
     intro = models.TextField(verbose_name="Introduction", 
     help_text="Brief intro about yourself. What should shoppers at the MapStore know about you?")
-    home_borough = models.ForeignKey(Borough, related_name="sellers")
+    home_borough = models.ForeignKey(Borough, related_name="sellers", on_delete=models.CASCADE)
     url = models.SlugField(max_length=120, blank=True)
 
     def __unicode__(self):
@@ -37,7 +37,7 @@ class Store(models.Model):
     """
     Model to represent a single MapCart Store owned by a Seller
     """
-    owner = models.ForeignKey(Seller, related_name="stores")
+    owner = models.ForeignKey(Seller, related_name="stores", on_delete=models.CASCADE)
     name = models.CharField(max_length=100)
     url = models.SlugField(max_length=115, blank=True)
     desc = models.TextField(max_length=300, verbose_name="Description",
@@ -46,7 +46,7 @@ class Store(models.Model):
     last_updated = models.DateTimeField(null=True, editable=False)
     location = models.MultiPointField(null=True)
     centroid = models.PointField(null=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return "%s by %s" %s (self.name, self.owner.get_absolute_url())
@@ -73,7 +73,7 @@ class ShoppingCart(models.Model):
     """
     name = models.CharField(max_length=100, editable=False, blank=True)
     items = models.ManyToManyField("Product", related_name="carts")
-    shopper = models.ForeignKey(CitySter, related_name="carts")
+    shopper = models.ForeignKey(CitySter, related_name="carts", on_delete=models.CASCADE)
     created_date = models.DateTimeField(auto_now_add=True)
     settled = models.BooleanField(default=False)
     gross_total = models.FloatField(verbose_name="Total")
@@ -91,7 +91,7 @@ class ShoppingCart(models.Model):
             try:
                 coupon_obj = Coupon.objects.get(code=self.coupon)
                 self.net_total = self.gross_total * coupon_obj.value
-            except Exception, e:
+            except (Exception, e):
                 self.net_total = self.gross_total
         super(ShoppingCart, self).save(*args, **kwargs)
 
@@ -100,7 +100,7 @@ class Product(models.Model):
     A Product is an item for sale in a Store 
     """
     name = models.CharField(max_length=100)
-    store = models.ForeignKey(Store, related_name="products")
+    store = models.ForeignKey(Store, related_name="products", on_delete=models.CASCADE)
     url = models.SlugField(max_length=120, blank=True)
     details = models.TextField(max_length=250,
     help_text="Brief details about what this product is or does.")
