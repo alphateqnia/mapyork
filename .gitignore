@@ -3,9 +3,7 @@
 *.pyc 
 
 #Virtualenv
-mapyork_env/
-
+env/
 
 #Frontend dirs
 node_modules/
-bower_components
