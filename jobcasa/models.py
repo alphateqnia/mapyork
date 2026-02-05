@@ -11,13 +11,16 @@ class JobSeeker(models.Model):
     """
     Profile model representing a User who is looking for jobs
     """
-    user = models.OneToOneField(User, related_name="jobseeker")
+    user = models.OneToOneField(User, related_name="jobseeker", on_delete=models.CASCADE)
     url = models.SlugField(max_length=120, blank=True)
     bio = models.TextField(max_length=400, verbose_name="Looking For",
     help_text="Briefly state what you are looking for in a job: Type, place, etc.")
     join_date = models.DateTimeField(auto_now_add=True)
-    home_borough = models.ForeignKey(Borough, 
-    related_name="jobseeking_residents")
+    home_borough = models.ForeignKey(
+        Borough,
+        related_name="jobseeking_residents",
+        on_delete=models.CASCADE
+    )
 
     def __unicode__(self):
         return self.user.username 
@@ -63,7 +66,7 @@ class JobPosting(models.Model):
     process_date = models.DateTimeField(null=True, blank=True)
     job_point = models.MultiPointField(default=None, blank=True)
     centroid = models.PointField(default=None, blank=True)
-    objects = models.GeoManager()
+    objects = models.Manager()
 
     def __unicode__(self):
         return self.business_title
@@ -78,7 +81,7 @@ class JobCart(models.Model):
     A Job Cart is an ' item holder' (akin to a shopping cart)
     where a JobSeeker can add jobs that he is interested in.
     """
-    owner = models.ForeignKey(JobSeeker, related_name="jobcarts")
+    owner = models.ForeignKey(JobSeeker, related_name="jobcarts", on_delete=models.CASCADE)
     name = models.CharField(max_length=100, 
     help_text="Give an identifying name for your own use.")
     desc = models.TextField(max_length=250, verbose_name="Description",
