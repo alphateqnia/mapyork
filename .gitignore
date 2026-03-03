@@ -1,0 +1,9 @@
+#Python files
+.Python
+*.pyc 
+
+#Virtualenv
+env/
+
+#Frontend dirs
+node_modules/
