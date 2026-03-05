@@ -13,7 +13,7 @@ def blog_api_root(request, format=None):
     """Root of the blog API"""
     return Response({
         'categories': reverse('blog_api:category_list', request=request, format=format),
-        'post_list':reverse('blog_api:post_list', request=request, format=format)
+        'posts':reverse('blog_api:post_list', request=request, format=format)
     })
 
 class BlogCategoryList(generics.ListCreateAPIView):
