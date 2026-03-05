@@ -12,7 +12,7 @@ borough_mapping = {
     'geom': 'MULTIPOLYGON',
 }
 
-borough_shp = Path(city.__file__).resolve().parent/"data"/"Borough Boundaries_20260304/geo_export_03b3d627-6556-41e4-98ef-182078c71ecc.shp"
+borough_shp = Path(city.__file__).resolve().parent/"data"/"Boroughs/geo_export_03b3d627-6556-41e4-98ef-182078c71ecc.shp"
 
 def run(verbose=True):
     lm = LayerMapping(Borough, borough_shp, borough_mapping, transform=False)

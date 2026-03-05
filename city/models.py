@@ -21,13 +21,29 @@ class Borough(models.Model):
         super(Borough, self).save(*args, **kwargs)
 
 class Park(models.Model):
-    pass
+    gispropnum = models.CharField(max_length=254)
+    link = models.SlugField(max_length=280, blank=True)
+    propertyna = models.CharField(max_length=254)
+    acres = models.FloatField()
+    forverwild = models.CharField(max_length=254)
+    geom = models.MultiPolygonField(srid=4326)
+
+    def __str__(self):
+        return self.gispropnum
+    
+    def save(self, *args, **kwargs):
+        if not self.link:
+            self.link = slugify(self.gispropnum)
+        super(Park, self).save(*args, **kwargs)
+
+
+class Library(models.Model):
+    pass 
 
 class WifiSpot(models.Model):
-    pass 
+    pass
 
 class Garden(models.Model):
     pass 
 
-class Library(models.Model):
-    pass 
+
