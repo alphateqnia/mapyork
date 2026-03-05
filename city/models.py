@@ -38,12 +38,26 @@ class Park(models.Model):
 
 
 class Library(models.Model):
-    pass 
+    name = models.CharField(max_length=254)
+    link = models.SlugField(max_length=275, blank=True)
+    streetname = models.CharField(max_length=254)
+    housenum = models.CharField(max_length=254)
+    city = models.CharField(max_length=254)
+    zip = models.CharField(max_length=254)
+    url = models.CharField(max_length=254)
+    bin = models.FloatField()
+    bbl = models.CharField(max_length=254)
+    x = models.FloatField()
+    y = models.FloatField()
+    system = models.CharField(max_length=254)
+    borocode = models.FloatField()
+    geom = models.MultiPointField(srid=4326)
 
-class WifiSpot(models.Model):
-    pass
-
-class Garden(models.Model):
-    pass 
+    def __str__(self):
+        return self.name 
+    
+    def save(self, *args, **kwargs):
+        if not self.link: self.link =slugify(self.name)
+        super(Library, self).save(*args, **kwargs)
 
 
