@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'django.contrib.gis',
     'city',
     'blog',
+    'rest_framework',
+    'rest_framework_gis',
 ]
 
 MIDDLEWARE = [
