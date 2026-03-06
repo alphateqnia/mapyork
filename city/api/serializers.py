@@ -25,7 +25,7 @@ class ParkSerializer(serializers.GeoFeatureModelSerializer):
         model = Park
         id_field = 'link'
         geo_field = 'geom'
-        fields = ('gispropnum', 'link','center','propertyna','forverwild')
+        fields = ('gispropnum', 'link','center','propertyna','forverwild','bbox',)
 
 
 class LibrarySerializer(serializers.GeoFeatureModelSerializer):
