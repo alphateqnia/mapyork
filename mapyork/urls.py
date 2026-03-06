@@ -16,10 +16,11 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-# from city.api.views import mapyork_api_root
+from city.api.views import mapyork_api_root
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    # path('api/', include(mapyork.api_root, namespace='mapyork_api')),
-    # path(''),
+    path('api/', mapyork_api_root, name='mapyork_api'),
+    path('api/blog/', include('blog.api.urls', namespace='blog_api')),
+    path('api/city/', include('city.api.urls', namespace='city_api')),
 ]

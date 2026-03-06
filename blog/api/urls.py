@@ -9,5 +9,6 @@ urlpatterns = format_suffix_patterns([
         path('categories/', views.BlogCategoryList.as_view(), name='category_list'),
         path('posts/', views.BlogPostList.as_view(), name='post_list'),
         path('categories/<slug:link>/', views.BlogCategoryDetail.as_view(), name='category_detail'),
-        path('posts/<slug:link>/', views.BlogPostDetail.as_view(), name='post_detail')
+        path('posts/<slug:link>/', views.BlogPostDetail.as_view(), name='post_detail'),
+        path('', views.blog_api_root, name='blog_api_root'),
     ])

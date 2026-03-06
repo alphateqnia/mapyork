@@ -8,9 +8,21 @@ from city.api.serializers import (
 )
 
 @api_view(['GET'])
-def city_api_root(self, request, format=None):
+def mapyork_api_root(request,format=None):
+    """The API root of the MapYork Platform."""
+    return Response({
+        'blog': reverse('blog_api:blog_api_root', request=request, format=format),
+        'city': reverse('city_api:city_api_root', request=request, format=format)
+    })
+
+@api_view(['GET'])
+def city_api_root(request, format=None):
     """Root of the City API"""
-    pass
+    return Response({
+        'boroughs': reverse('city_api:borough_list', request=request, format=format),
+        'parks': reverse('city_api:park_list', request=request, format=format),
+        'libraries': reverse('city_api:library_list', request=request, format=format),
+    })
 
 class BoroughList(generics.ListCreateAPIView):
     queryset = Borough.objects.all()
@@ -21,14 +33,18 @@ class BoroughDetail(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = BoroughSerializer
 
 class ParkList(generics.ListCreateAPIView):
-    pass 
+    queryset = Park.objects.all()
+    serializer_class = ParkSerializer
 
 class ParkDetail(generics.RetrieveUpdateDestroyAPIView):
-    pass 
+    queryset = Park.objects.all()
+    serializer_class = ParkSerializer
 
 class LibraryList(generics.ListCreateAPIView):
-    pass 
+    queryset = Library.objects.all()
+    serializer_class = LibrarySerializer
 
 class LibraryDetail(generics.RetrieveUpdateDestroyAPIView):
-    pass 
+    queryset = Library.objects.all()
+    serializer_class = LibrarySerializer
 
