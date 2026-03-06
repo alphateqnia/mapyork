@@ -80,8 +80,12 @@ WSGI_APPLICATION = 'mapyork.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.contrib.gis.db.backends.postgis',
+        'NAME': 'mapyorkdb',
+        'USER': 'mapper',
+        'PASSWORD': 'Yorker10456',
+        'HOST':'localhost',
+        'PORT': '5432'
     }
 }
 
