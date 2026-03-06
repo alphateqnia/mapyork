@@ -11,6 +11,7 @@ class Borough(models.Model):
     shape_area = models.FloatField()
     shape_leng = models.FloatField()
     geom = models.MultiPolygonField(srid=4326)
+    center = models.PointField(blank=True)
 
     def __str__(self):
         return self.boroname
@@ -18,6 +19,8 @@ class Borough(models.Model):
     def save(self, *args, **kwargs):
         if not self.link:
             self.link = slugify(self.boroname)
+        if not self.center:
+            self.center = self.geom.centroid
         super(Borough, self).save(*args, **kwargs)
 
 class Park(models.Model):
