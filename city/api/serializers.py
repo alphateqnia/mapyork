@@ -9,12 +9,17 @@ class BoroughSerializer(serializers.GeoFeatureModelSerializer):
         geo_field = 'geom'
         id_field = 'link'
         fields = ('borocode', 'boroname','link', 'center')
+        auto_bbox = True
 
 class ParkSerializer(serializers.GeoFeatureModelSerializer):
     center = serializers.GeometrySerializerMethodField()
+    bbox = serializers.GeometrySerializerMethodField()
 
     def get_center(self, obj):
         return obj.geom.centroid.geojson
+    
+    def get_bbox(self, obj):
+        return self.obj.extent
     
     class Meta:
         model = Park
