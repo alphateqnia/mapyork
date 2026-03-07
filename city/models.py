@@ -56,6 +56,9 @@ class Library(models.Model):
     borocode = models.FloatField()
     geom = models.MultiPointField(srid=4326)
 
+    class Meta:
+        verbose_name_plural = "Libraries"
+
     def __str__(self):
         return self.name 
     

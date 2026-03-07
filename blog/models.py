@@ -10,6 +10,10 @@ class BlogCategory(models.Model):
     link = models.SlugField(max_length=165, blank=True)
     created_dt = models.DateTimeField(auto_now_add=True)
 
+    class Meta:
+        verbose_name = "Blog Category"
+        verbose_name_plural = "Blog Categories"
+
     def __str__(self):
         return self.name 
     
@@ -29,6 +33,10 @@ class BlogPost(models.Model):
     link = models.SlugField(max_length=170, blank=True)
     body = models.TextField(max_length=3000)
     post_dt = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Blog Post"
+        verbose_name_plural = "Blog Posts"
     
 
     def __str__(self):
