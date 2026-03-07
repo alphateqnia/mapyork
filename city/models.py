@@ -44,7 +44,7 @@ class Library(models.Model):
     name = models.CharField(max_length=254)
     link = models.SlugField(max_length=275, blank=True)
     streetname = models.CharField(max_length=254)
-    housenum = models.CharField(max_length=254)
+    housenum = models.CharField(max_length=254, null=True)
     city = models.CharField(max_length=254)
     zip = models.CharField(max_length=254)
     url = models.CharField(max_length=254)
