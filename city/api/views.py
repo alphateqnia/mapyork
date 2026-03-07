@@ -27,24 +27,30 @@ def city_api_root(request, format=None):
 class BoroughList(generics.ListCreateAPIView):
     queryset = Borough.objects.all()
     serializer_class = BoroughSerializer
+    lookup_field = 'link'
 
 class BoroughDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Borough.objects.all()
     serializer_class = BoroughSerializer
+    lookup_field = 'link'
 
 class ParkList(generics.ListCreateAPIView):
     queryset = Park.objects.all()
     serializer_class = ParkSerializer
+    lookup_field = 'link'
 
 class ParkDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Park.objects.all()
     serializer_class = ParkSerializer
+    lookup_field = 'link'
 
 class LibraryList(generics.ListCreateAPIView):
     queryset = Library.objects.all()
     serializer_class = LibrarySerializer
+    lookup_field = 'link'
 
 class LibraryDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Library.objects.all()
     serializer_class = LibrarySerializer
+    lookup_field = 'link'
 

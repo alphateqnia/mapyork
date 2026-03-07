@@ -1,4 +1,5 @@
 from rest_framework_gis import serializers 
+from rest_framework.serializers import SerializerMethodField
 from city.models import (Borough, Park, Library)
 
 
@@ -13,13 +14,13 @@ class BoroughSerializer(serializers.GeoFeatureModelSerializer):
 
 class ParkSerializer(serializers.GeoFeatureModelSerializer):
     center = serializers.GeometrySerializerMethodField()
-    bbox = serializers.GeometrySerializerMethodField()
+    bbox = SerializerMethodField()
 
     def get_center(self, obj):
-        return obj.geom.centroid.geojson
+        return obj.geom.centroid
     
     def get_bbox(self, obj):
-        return self.obj.extent
+        return obj.geom.extent
     
     class Meta:
         model = Park
