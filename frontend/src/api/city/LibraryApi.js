@@ -1,0 +1,23 @@
+import Axios from "..";
+
+class LibraryApi{
+    // Handles HTTP CRUD ops against the /libraries/ API endpoint
+
+    static getAllLibraries(){
+        return Axios.get(`city/libraries/`)
+    }
+
+    static getLibrary(libraryLink){
+        return Axios.get(`city/libraries/${libraryLink}`)
+    }
+
+    static addLibrary(new_library_data){
+        return Axios.post(`city/libraries`, new_library_data)
+    }
+
+    static getLibrariesInBorough(boroughCode){
+        return Axios.get(`city/libraries/?borocode=${boroCode}`)
+    }
+}
+
+export default LibraryApi
