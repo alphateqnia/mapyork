@@ -3,13 +3,14 @@ import Axios from "..";
 class PostApi {
     // Handles all HTTP CRUD calls against the /posts/ API endpoint
 
-    static getPost(postUrl){
-        return Axios.get(`posts/${postUrl}/`)
+    static getPost(postLink){
+        return Axios.get(`blog/posts/${postLink}/`)
     }
 
-    static getPostsInCategory(categoryUrl){
-        return Axios.get(`posts?category__url=${categoryUrl}`)
+    static getPostsInCategory(categoryLink){
+        return Axios.get(`blog/posts?category__link=${categoryLink}`)
     }
+    
 
 }
 
