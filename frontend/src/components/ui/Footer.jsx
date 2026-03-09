@@ -2,7 +2,7 @@ import React from 'react'
 
 const Footer = () => {
   return (
-    <div>Footer</div>
+    <div className="p-3 mt-7">&copy; MapYork 2015 - 2026. All rights reserved.</div>
   )
 }
 
