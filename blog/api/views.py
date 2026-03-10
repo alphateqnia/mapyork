@@ -19,15 +19,19 @@ def blog_api_root(request, format=None):
 class BlogCategoryList(generics.ListCreateAPIView):
     queryset = BlogCategory.objects.all()
     serializer_class = BlogCategorySerializer
+    lookup_field = 'link'
 
 class BlogCategoryDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = BlogCategory.objects.all()
     serializer_class = BlogCategorySerializer
+    lookup_field = 'link'
 
 class BlogPostList(generics.ListCreateAPIView):
     queryset = BlogPost.objects.all()
     serializer_class = BlogPostSerializer
+    lookup_field = 'link'
 
 class BlogPostDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = BlogPost.objects.all()
     serializer_class = BlogPostSerializer
+    lookup_field = 'link'

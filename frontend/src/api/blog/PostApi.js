@@ -7,6 +7,10 @@ class PostApi {
         return Axios.get(`blog/posts/${postLink}/`)
     }
 
+    static getAllPosts(){
+        return Axios.get(`blog/posts/`)
+    }
+
     static getPostsInCategory(categoryLink){
         return Axios.get(`blog/posts?category__link=${categoryLink}`)
     }

@@ -20,7 +20,7 @@ class BlogCategory(models.Model):
     def save(self, *args, **kwargs):
         if not self.link:
             self.link = slugify(self.name)
-        super(BlogCategory, self).sav(*args, **kwargs)
+        super(BlogCategory, self).save(*args, **kwargs)
 
 
 class BlogPost(models.Model):
