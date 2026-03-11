@@ -10,26 +10,34 @@ const BlogHome = () => {
 
   useEffect(() => {
     CategoryApi.getAllCategories()
-      .then(response => setCategories(response.data))
-      .catch(err => setCategoriesError(err))
+      .then(response => {
+        console.log(`categories response:${response.data.length}`)
+        setCategories(response.data)
+      })
+      .catch(err => setCategoriesError(`There are no blog categories.`))
 
     PostApi.getAllPosts()
       .then(res => setPosts(res.data))
       .catch(err => setPostsError(err))
     
   }, [])
+  
   return (
     <>
       <div>
-        {categories.length > 0 ?(
+        {categories.length > 0 ? (
           <>
+            <h3 className="text-center"> Blog Categories</h3>
             {categories.map((category) => (
-              <p><a href={`blog/${category.link}`} key={category.link} className="">{category.name}</a></p>
+              <p>
+                <a href={`blog/${category.link}`} key={category.link} className="">
+                  {category.name}
+                </a>
+              </p>
             ))}
           </>
         ):(
           <>
-            <p> There are no blog categories.</p>
             <p> {categoriesError} </p>
           </>
         )}

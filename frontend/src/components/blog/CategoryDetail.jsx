@@ -31,13 +31,21 @@ const CategoryDetail = () => {
   },[])
 
   return (
-    {category && (
-      <div>
-        <h1> {category.name} </h1>
-        <p> {category.desc}</p>
-      </div>
-    )}
-  )
+    <>
+      {category ? (
+        <>
+          <div>
+            <h1> {category.name} </h1>
+            <p> {category.desc}</p>
+          </div>
+        </>
+      ):(
+        <>
+          <h3 className='text-red-500'> {categoryError}</h3>
+        </>
+      )}
+    </>
+  )  
 }
 
 export default CategoryDetail
