@@ -31,9 +31,12 @@ const CategoryDetail = () => {
   },[])
 
   return (
-    <div>
-      <h1> {categoryLink} </h1>
-    </div>
+    {category && (
+      <div>
+        <h1> {category.name} </h1>
+        <p> {category.desc}</p>
+      </div>
+    )}
   )
 }
 
