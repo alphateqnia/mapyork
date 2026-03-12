@@ -29,8 +29,8 @@ const BlogHome = () => {
           <>
             <h3 className="text-center"> Blog Categories</h3>
             {categories.map((category) => (
-              <p>
-                <a href={`blog/${category.link}`} key={category.link} className="">
+              <p key={category.link}>
+                <a href={`blog/${category.link}`} className="">
                   {category.name}
                 </a>
               </p>
