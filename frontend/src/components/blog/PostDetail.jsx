@@ -6,7 +6,7 @@ import parse from 'html-react-parser'
 
 
 const PostDetail = () => {
-  const [post, setPost] = useState({})
+  const [post, setPost] = useState('')
   const [postError, setPostError] = useState("")
   const {categoryLink, postLink} = useParams()
 

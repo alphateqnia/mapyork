@@ -26,7 +26,7 @@ const BlogHome = () => {
     <>
       <div>
         {categories.length > 0 ? (
-          <>
+          <div className='text-left'>
             <h3 className="text-center"> Blog Categories</h3>
             {categories.map((category) => (
               <p key={category.link}>
@@ -35,7 +35,7 @@ const BlogHome = () => {
                 </a>
               </p>
             ))}
-          </>
+          </div>
         ):(
           <>
             <p> {categoriesError} </p>
