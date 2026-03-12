@@ -55,10 +55,10 @@ const CategoryDetail = () => {
       {posts.length > 0 ?(
         <>
           <p>List of posts in {categoryLink} category: {posts.length}</p>
-          <ul>
+          <ul className='text-left my-3'>
           {posts.map(post => (
             <li key={post.link}>
-              <a href={`{post.link}`}>{post.name}</a>
+              <a href={`${post.link}`}>{post.title}</a>
             </li>
           ))}
           </ul>
