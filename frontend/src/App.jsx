@@ -1,5 +1,6 @@
 import {BrowserRouter as Router, Routes, Route} from 'react-router-dom'
 import './App.css'
+import 'leaflet/dist/leaflet.css'
 import Header from './components/ui/Header'
 import Footer from './components/ui/Footer'
 import Home from './components/Home'

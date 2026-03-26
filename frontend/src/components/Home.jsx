@@ -1,9 +1,10 @@
 import React from 'react'
+import HomeMap from '../maps/HomeMap'
 
 const Home = () => {
   return (
     <div>
-      <h1> MapYork </h1>
+      <HomeMap />
     </div>
   )
 }
