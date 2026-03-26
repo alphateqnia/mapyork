@@ -2,6 +2,7 @@ from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.reverse import reverse
 from rest_framework.decorators import api_view
+from django_filters.rest_framework import DjangoFilterBackend
 from city.models import (Borough, Park, Library)
 from city.api.serializers import (
     BoroughSerializer, ParkSerializer, LibrarySerializer
@@ -48,6 +49,8 @@ class LibraryList(generics.ListCreateAPIView):
     queryset = Library.objects.all()
     serializer_class = LibrarySerializer
     lookup_field = 'link'
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ['borocode','zip','city']
 
 class LibraryDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Library.objects.all()
