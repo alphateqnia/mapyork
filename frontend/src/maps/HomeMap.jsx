@@ -1,5 +1,6 @@
 import React, {useRef, useEffect, useState} from 'react'
-import L from 'leaflet';
+import {Link} from 'react-router-dom'
+import L from 'leaflet'
 import BoroughApi from '../api/city/BoroughApi'
 import ParkApi from '../api/city/ParkApi'
 import LibraryApi from '../api/city/LibraryApi'
@@ -23,8 +24,7 @@ const HomeMap = () => {
             //   return {color: 'blue'};
             // }
           }).bindPopup(function(layer){
-            return layer.feature.properties.boroname
-            // return (<a href={`/${layer.feature.properties.link}`}> {layer.feature.properties.boroname}</a>)
+            return (`<a href=/boroughs/${layer.feature.id}> ${layer.feature.properties.boroname}</a>`)
           }).addTo(mapInstance.current)
         }
       })
