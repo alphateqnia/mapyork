@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from rest_framework.reverse import reverse
 from rest_framework.decorators import api_view
 from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework_gis.filters import InBBoxFilter
 from city.models import (Borough, Park, Library)
 from city.api.serializers import (
     BoroughSerializer, ParkSerializer, LibrarySerializer
@@ -39,6 +40,9 @@ class ParkList(generics.ListCreateAPIView):
     queryset = Park.objects.all()
     serializer_class = ParkSerializer
     lookup_field = 'link'
+    bbox_filter_field = 'geom'
+    filter_backends = (InBBoxFilter,)
+    bbox_filter_include_overlapping = True
 
 class ParkDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Park.objects.all()
@@ -51,6 +55,9 @@ class LibraryList(generics.ListCreateAPIView):
     lookup_field = 'link'
     filter_backends = [DjangoFilterBackend]
     filterset_fields = ['borocode','zip','city']
+    bbox_filter_field = 'geom'
+    filter_backends = (InBBoxFilter,)
+    bbox_filter_include_overlapping = True
 
 class LibraryDetail(generics.RetrieveUpdateDestroyAPIView):
     queryset = Library.objects.all()

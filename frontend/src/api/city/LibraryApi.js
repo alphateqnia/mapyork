@@ -16,7 +16,7 @@ class LibraryApi{
     }
 
     static getLibrariesInBorough(boroughCode){
-        return Axios.get(`city/libraries/?borocode=${boroCode}`)
+        return Axios.get(`city/libraries/?borocode=${boroughCode}`)
     }
 }
 
