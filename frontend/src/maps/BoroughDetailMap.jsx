@@ -36,8 +36,11 @@ const BoroughDetailMap = () => {
   }
 
   const getParksInBorough = () => {
-    ParkApi.getParksInBorough(boroughLink)
-      .then(geojson => setParks(geojson.data))
+    ParkApi.getParksInBoroughBBox(borough.bbox)
+      .then(geojson => {
+        setParks(geojson.data)
+        console.log(`Matching Parks: ${geojson.data.length}`)
+      })
       .catch(err => setParkError("Sorry, no parks for this borough were found."))
   }
   
