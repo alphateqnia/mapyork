@@ -1,8 +1,10 @@
 import React from 'react'
+import BoroughApi from '../api/city/BoroughApi'
+import BoroughDetailMap from '../maps/BoroughDetailMap'
 
 const BoroughDetail = () => {
   return (
-    <div>BoroughDetail</div>
+    <BoroughDetailMap />
   )
 }
 

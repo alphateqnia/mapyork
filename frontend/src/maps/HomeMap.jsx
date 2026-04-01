@@ -34,7 +34,7 @@ const HomeMap = () => {
   useEffect(() => {
     // Initialize the map the first time the component mounts
     if(mapInstance.current) return 
-    mapInstance.current = L.map(mapContainer.current).setView([40.7826, -73.9656], 10) // City Hall: 40.7125, -74.0064
+    mapInstance.current = L.map(mapContainer.current).setView([40.7826, -73.9656], 10) // NYC City Hall: 40.7125, -74.0064
 
     L.tileLayer(
       'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
