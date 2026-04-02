@@ -19,13 +19,16 @@ const HomeMap = () => {
         setBoroughs(geojson.data)
         if(geojson.data.features.length > 0){
           console.log(`Boroughs: ${geojson.data.type}`)
-          L.geoJSON(geojson.data, {
+          let geojsonLayer = L.geoJSON(geojson.data, {
             // style: function(feature){
             //   return {color: 'blue'};
             // }
           }).bindPopup(function(layer){
             return (`<a href=/boroughs/${layer.feature.id}> ${layer.feature.properties.boroname}</a>`)
           }).addTo(mapInstance.current)
+
+          // Fit the map to the bounds of the geoJson layer
+          mapInstance.fitBounds(geojsonLayer.getBounds())
         }
       })
       .catch(err => setBoroughError(`Error! No data. Try again.`))

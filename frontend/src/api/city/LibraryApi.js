@@ -15,8 +15,10 @@ class LibraryApi{
         return Axios.post(`city/libraries`, new_library_data)
     }
 
-    static getLibrariesInBorough(boroughCode){
-        return Axios.get(`city/libraries/?borocode=${boroughCode}`)
+    static getLibrariesInBorough(boroughBounds){
+        // let bbox = boroughBounds.join()
+        console.log(`LibraryApi : boroughBounds: ${boroughBounds}`)
+        return Axios.get(`city/libraries/?in_bbox=${boroughBounds}`)
     }
 }
 

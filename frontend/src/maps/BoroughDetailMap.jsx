@@ -12,6 +12,7 @@ const BoroughDetailMap = () => {
 
   const [borough, setBorough] = useState({})
   const [boroughError, setBoroughError] = useState("")
+  // const [boroughBBox, setBoroughBBox] = useState([])
   const [libraries, setLibraries] = useState([])
   const [libraryError, setLibraryError] = useState("")
   const [parks, setParks] = useState([])
@@ -22,27 +23,44 @@ const BoroughDetailMap = () => {
   //   'bx':'Bronx' // Complete mapping
   // }
   
-  const getBoroughData = () => {
+  const getBoroughData = async () => {
     console.log(`getBoroughData() ... called`)
-    BoroughApi.getBorough(boroughLink)
+    await BoroughApi.getBorough(boroughLink)
       .then(geojson => {
-        setBorough(geojson.data)
+        console.log(`Inside geojson response`)
+        console.log(`borough geojson.data.bbox string: ${geojson.data.bbox.join()}`)
         if(geojson.data.id){
+          console.log(`borough geojson id: ${geojson.data.id}`)
           const geojsonLayer = L.geoJSON(geojson.data, {})
             .bindPopup(function(layer){
               return layer.feature.properties.boroname
             }).addTo(mapInstance.current)
 
-          //Center the map to the centroid of the Borough
+          // Center the map to the centroid of the Borough
           mapInstance.current.fitBounds(geojsonLayer.getBounds())
+          
+          getLibrariesInBorough(geojson.data.bbox.join())
+          setBorough(geojson.data)
+          setBoroughBBox(geojson.data.bbox)
         }
       })
       .catch(err => setBoroughError("Sorry, no matching Borough was found."))
   }
 
-  const getLibrariesInBorough = async () => {
-    await LibraryApi.getLibrariesInBorough(boroughLink)
-      .then(geojson => setLibraries(geojson.data))
+  const getLibrariesInBorough = (boroughBBox) => {
+    console.log(`getLibrariesInBorough() ... called.`)
+    console.log(`borough.bbox: ${boroughBBox}`)
+    LibraryApi.getLibrariesInBorough(boroughBBox)
+      .then(geojson => {
+        setLibraries(geojson.data)
+        if(geojson.data.length > 0){
+          console.log(`libraries: ${geojson.data.length}`)
+          let libraryLayer = L.geoJSON(geojson.data, {})
+            .bindPopup(function(layer){
+              return layer.feature.properties.name
+            }).addTo(mapInstance.current)
+        }
+      })
       .catch(err => setLibraryError("No matching Libraries data were found."))
   }
 
@@ -69,6 +87,7 @@ const BoroughDetailMap = () => {
 
     // Get the GeoJSON data for the Borough
     getBoroughData()
+    // getLibrariesInBorough()
     console.log(`Supposed to be post-getBoroughData() call.`)
 
     // if(borough.boroname){
