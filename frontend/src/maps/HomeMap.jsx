@@ -12,8 +12,8 @@ const HomeMap = () => {
   const [boroughs, setBoroughs] = useState([])
   const [BoroughError, setBoroughError] = useState('')
 
-  const getBoroughBoundaries = async () => {
-    await BoroughApi.getAllBoroughs()
+  const getBoroughBoundaries = () => {
+    BoroughApi.getAllBoroughs()
       .then(geojson => {
         console.log(`Borough #: ${geojson.data.features.length}`)
         setBoroughs(geojson.data)

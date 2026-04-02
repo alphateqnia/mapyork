@@ -18,20 +18,23 @@ const BoroughDetailMap = () => {
   const [parkError, setParkError] = useState("")
   const [dataError, setDataError] = useState("")
 
-  let boroughCodeMapping = {
-    'bx':'Bronx' // Complete mapping
-  }
-
-  const getBoroughData = async () =>{
-    await BoroughApi.getBorough(boroughLink)
-      .then(geojsonResponse => {
-        setBorough(geojsonResponse.data)
-        console.log(`Borough Center: ${borough.properties.center}`)
-        if(geojsonResponse.data.properties.center){
-          L.geojson(geojsonResponse.data, {})
+  // let boroughCodeMapping = {
+  //   'bx':'Bronx' // Complete mapping
+  // }
+  
+  const getBoroughData = () => {
+    console.log(`getBoroughData() ... called`)
+    BoroughApi.getBorough(boroughLink)
+      .then(geojson => {
+        setBorough(geojson.data)
+        if(geojson.data.id){
+          const geojsonLayer = L.geoJSON(geojson.data, {})
             .bindPopup(function(layer){
-              return layer.properties.boroname
+              return layer.feature.properties.boroname
             }).addTo(mapInstance.current)
+
+          //Center the map to the centroid of the Borough
+          mapInstance.current.fitBounds(geojsonLayer.getBounds())
         }
       })
       .catch(err => setBoroughError("Sorry, no matching Borough was found."))
@@ -53,18 +56,20 @@ const BoroughDetailMap = () => {
   }
   
   useEffect(() => {
-    console.log("Hello Map!")
     // Initialize the map once the component mounts
     if(mapInstance.current) return 
     mapInstance.current = L.map(mapContainer.current).setView([40.7826, -73.9656],10)
 
+    let osmAttribution = `&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>`
+    
     L.tileLayer(
       'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: `&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>`
+      attribution: osmAttribution
     }).addTo(mapInstance.current)
 
     // Get the GeoJSON data for the Borough
     getBoroughData()
+    console.log(`Supposed to be post-getBoroughData() call.`)
 
     // if(borough.boroname){
     //   getLibrariesInBorough()
