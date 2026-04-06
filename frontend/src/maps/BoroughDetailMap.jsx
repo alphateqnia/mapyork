@@ -35,7 +35,7 @@ const BoroughDetailMap = () => {
             .bindPopup(function(layer){
               return layer.feature.properties.boroname
             }).addTo(mapInstance.current)
-
+          
           // Center the map to the centroid of the Borough
           mapInstance.current.fitBounds(geojsonLayer.getBounds())
           
@@ -52,14 +52,28 @@ const BoroughDetailMap = () => {
     console.log(`borough.bbox: ${boroughBBox}`)
     LibraryApi.getLibrariesInBorough(boroughBBox)
       .then(geojson => {
-        setLibraries(geojson.data)
-        if(geojson.data.length > 0){
-          console.log(`libraries: ${geojson.data.length}`)
-          let libraryLayer = L.geoJSON(geojson.data, {})
-            .bindPopup(function(layer){
-              return layer.feature.properties.name
-            }).addTo(mapInstance.current)
+        console.log(`lib #:${geojson.data.features.length}`)
+        if(geojson.data.features.length > 0){
+          console.log(`libraries: ${geojson.data.features.length}`)
+          let libraryLayer = L.geoJSON(geojson.data, {
+            onEachFeature: function(feature, layer){
+              if(feature.properties && feature.properties.name){
+                layer.bindPopup(`<div className='text-center'>
+                  <span className='font-bold'>${feature.properties.name}</span>
+                  <br/>  ${feature.properties.streetname}
+                  <br/>  ${feature.properties.zip}
+                  </div>`)
+              }
+            },
+            // style: function(feature){
+            //   return {color: 'green'};
+            // }
+            // .bindPopup(function(layer){
+            //   return layer.feature.properties.name
+            // }
+          }).addTo(mapInstance.current)
         }
+        setLibraries(geojson.data)
       })
       .catch(err => setLibraryError("No matching Libraries data were found."))
   }
