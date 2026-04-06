@@ -2,8 +2,6 @@ import React, {useRef, useEffect, useState} from 'react'
 import {Link} from 'react-router-dom'
 import L from 'leaflet'
 import BoroughApi from '../api/city/BoroughApi'
-import ParkApi from '../api/city/ParkApi'
-import LibraryApi from '../api/city/LibraryApi'
 
 const HomeMap = () => {
   const mapContainer = useRef(null)
@@ -15,14 +13,9 @@ const HomeMap = () => {
   const getBoroughBoundaries = () => {
     BoroughApi.getAllBoroughs()
       .then(geojson => {
-        console.log(`Borough #: ${geojson.data.features.length}`)
         setBoroughs(geojson.data)
         if(geojson.data.features.length > 0){
-          console.log(`Boroughs: ${geojson.data.type}`)
           let geojsonLayer = L.geoJSON(geojson.data, {
-            // style: function(feature){
-            //   return {color: 'blue'};
-            // }
           }).bindPopup(function(layer){
             return (`<a href=/boroughs/${layer.feature.id}> ${layer.feature.properties.boroname}</a>`)
           }).addTo(mapInstance.current)
