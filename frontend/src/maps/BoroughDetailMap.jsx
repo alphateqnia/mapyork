@@ -12,34 +12,28 @@ const BoroughDetailMap = () => {
 
   const [borough, setBorough] = useState({})
   const [boroughError, setBoroughError] = useState("")
-  // const [boroughBBox, setBoroughBBox] = useState([])
   const [libraries, setLibraries] = useState([])
   const [libraryError, setLibraryError] = useState("")
   const [parks, setParks] = useState([])
   const [parkError, setParkError] = useState("")
   const [dataError, setDataError] = useState("")
 
-  // let boroughCodeMapping = {
-  //   'bx':'Bronx' // Complete mapping
-  // }
-  
+
   const getBoroughData = async () => {
-    console.log(`getBoroughData() ... called`)
     await BoroughApi.getBorough(boroughLink)
       .then(geojson => {
-        console.log(`Inside geojson response`)
-        console.log(`borough geojson.data.bbox string: ${geojson.data.bbox.join()}`)
         if(geojson.data.id){
-          console.log(`borough geojson id: ${geojson.data.id}`)
           const geojsonLayer = L.geoJSON(geojson.data, {})
             .bindPopup(function(layer){
               return layer.feature.properties.boroname
             }).addTo(mapInstance.current)
           
-          // Center the map to the centroid of the Borough
+          // Zoom in the map to fit the brounds of the Borough
           mapInstance.current.fitBounds(geojsonLayer.getBounds())
           
-          getLibrariesInBorough(geojson.data.bbox.join())
+          let boroBBox = geojson.data.bbox.join()
+          getLibrariesInBorough(boroBBox)
+          getParksInBorough(boroBBox)
           setBorough(geojson.data)
           setBoroughBBox(geojson.data.bbox)
         }
@@ -48,13 +42,9 @@ const BoroughDetailMap = () => {
   }
 
   const getLibrariesInBorough = (boroughBBox) => {
-    console.log(`getLibrariesInBorough() ... called.`)
-    console.log(`borough.bbox: ${boroughBBox}`)
     LibraryApi.getLibrariesInBorough(boroughBBox)
       .then(geojson => {
-        console.log(`lib #:${geojson.data.features.length}`)
         if(geojson.data.features.length > 0){
-          console.log(`libraries: ${geojson.data.features.length}`)
           let libraryLayer = L.geoJSON(geojson.data, {
             onEachFeature: function(feature, layer){
               if(feature.properties && feature.properties.name){
@@ -64,13 +54,7 @@ const BoroughDetailMap = () => {
                   <br/>  ${feature.properties.zip}
                   </div>`)
               }
-            },
-            // style: function(feature){
-            //   return {color: 'green'};
-            // }
-            // .bindPopup(function(layer){
-            //   return layer.feature.properties.name
-            // }
+            }
           }).addTo(mapInstance.current)
         }
         setLibraries(geojson.data)
@@ -78,11 +62,26 @@ const BoroughDetailMap = () => {
       .catch(err => setLibraryError("No matching Libraries data were found."))
   }
 
-  const getParksInBorough = async () => {
-    await ParkApi.getParksInBoroughBBox(borough.bbox)
+  const getParksInBorough = async (boroughBBox) => {
+    await ParkApi.getParksInBoroughBBox(boroughBBox)
       .then(geojson => {
         setParks(geojson.data)
-        console.log(`Matching Parks: ${geojson.data.length}`)
+        if(geojson.data.features.length > 0){
+          L.geoJSON(geojson.data, {
+            style: function(feature){
+              return {
+                fillColor: 'green',
+                color:'white',
+                opacity: 1,
+                dashArray: '3',
+                fillOpacity: 0.5
+              }
+            }
+          })
+          .bindPopup(function(layer){
+            return layer.feature.properties.propertyna
+          }).addTo(mapInstance.current)
+        }
       })
       .catch(err => setParkError("Sorry, no parks for this borough were found."))
   }
@@ -101,16 +100,6 @@ const BoroughDetailMap = () => {
 
     // Get the GeoJSON data for the Borough
     getBoroughData()
-    // getLibrariesInBorough()
-    console.log(`Supposed to be post-getBoroughData() call.`)
-
-    // if(borough.boroname){
-    //   getLibrariesInBorough()
-    //   getParksInBorough()
-    // }else {
-    //   setDataError("Sorry, no matching map data was found.")
-    // }
-
     return () => {
       // Cleanup the component map when the component unmounts
       mapInstance.current.remove()

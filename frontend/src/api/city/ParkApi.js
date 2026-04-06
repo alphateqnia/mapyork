@@ -4,7 +4,7 @@ class ParkApi{
     // Handles all HTTP CRUD operations against the /parks/ API endpoint
 
     static getParksInBoroughBBox(boroBBox){
-        return Axios.get(`city/parks/?in_bbox=${boroBBox.join()}`)
+        return Axios.get(`city/parks/?in_bbox=${boroBBox}`)
     }
     static getAllParks(){
         return Axios.get(`city/parks/`)

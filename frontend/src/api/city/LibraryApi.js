@@ -16,8 +16,6 @@ class LibraryApi{
     }
 
     static getLibrariesInBorough(boroughBounds){
-        // let bbox = boroughBounds.join()
-        console.log(`LibraryApi : boroughBounds: ${boroughBounds}`)
         return Axios.get(`city/libraries/?in_bbox=${boroughBounds}`)
     }
 }
