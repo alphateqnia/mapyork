@@ -110,7 +110,9 @@ const BoroughDetailMap = () => {
 
   return (
       <>
-        <h3>BoroughDetailMap</h3>
+        {/* {borough.properties.boroname ? (
+          <h3> {borough.properties.boroname} </h3>
+        ):(<span> {boroughError} </span>)} */}
         <div ref={mapContainer} style={{height:'85vh', width:'95vw'}}>
         </div>
       </>

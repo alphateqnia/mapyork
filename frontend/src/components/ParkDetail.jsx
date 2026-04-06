@@ -1,8 +1,9 @@
 import React from 'react'
+import ParkDetailMap from '../maps/ParkDetailMap'
 
 const ParkDetail = () => {
   return (
-    <div>ParkDetail</div>
+    <ParkDetailMap />
   )
 }
 

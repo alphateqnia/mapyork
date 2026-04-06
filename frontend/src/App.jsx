@@ -24,8 +24,8 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/blog" element={<BlogHome/>} />
-            <Route path="/boroughs" element={<BoroughList />} />
-            <Route path="/parks" element={<ParkList />} />
+            {/* <Route path="/boroughs" element={<BoroughList />} /> */}
+            {/* <Route path="/parks" element={<ParkList />} /> */}
             <Route path="/libraries" element={<LibraryList />} />
             <Route path="/boroughs/:boroughLink" element={<BoroughDetail />} />
             <Route path="/parks/:parkLink" element={<ParkDetail />} />
