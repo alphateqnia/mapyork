@@ -76,11 +76,17 @@ const BoroughDetailMap = () => {
                 dashArray: '3',
                 fillOpacity: 0.5
               }
+            },
+            onEachFeature: (feature, layer) => {
+            // Add per-feature rendering logic 
+            if(feature.id && feature.properties.propertyna){
+              layer.bindPopup(`
+                <p>
+                  <a href=${`/parks/${feature.id}`}> ${feature.properties.propertyna}</a>
+                </p>
+                `)
             }
-          })
-          .bindPopup(function(layer){
-            return layer.feature.properties.propertyna
-          }).addTo(mapInstance.current)
+          }}).addTo(mapInstance.current)
         }
       })
       .catch(err => setParkError("Sorry, no parks for this borough were found."))

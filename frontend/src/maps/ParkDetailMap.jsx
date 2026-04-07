@@ -23,6 +23,16 @@ const ParkDetailMap = () => {
                 dashArray: 4,
                 fillOpacity: 0.5
               }
+            },
+            onEachFeature: (feature, layer) => {
+              // Add per-feature rendering logic 
+              if(feature.id && feature.properties.propertyna){
+                layer.bindPopup(`
+                  <p>
+                    <a href=${`/parks/${feature.id}`}> ${feature.properties.propertyna}</a>
+                  </p>
+                  `)
+              }
             }
           }).addTo(mapInstance.current)
         }
