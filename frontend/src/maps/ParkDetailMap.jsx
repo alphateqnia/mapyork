@@ -13,8 +13,8 @@ const ParkDetailMap = () => {
   const getParkData = () => {
     ParkApi.getPark(parkLink)
       .then(geojson => {
-        if(geojson.data.properties.propertyna){
-          L.geoJSON(geojson.data, {
+        if(geojson.data.id){
+          let parkLayer = L.geoJSON(geojson.data, {
             style: (feature) => {
               return {
                 fillColor: 'green',
@@ -23,19 +23,13 @@ const ParkDetailMap = () => {
                 dashArray: 4,
                 fillOpacity: 0.5
               }
-            },
-            onEachFeature: (feature, layer) => {
-              // Add per-feature rendering logic 
-              if(feature.id && feature.properties.propertyna){
-                layer.bindPopup(`
-                  <p>
-                    <a href=${`/parks/${feature.id}`}> ${feature.properties.propertyna}</a>
-                  </p>
-                  `)
-              }
             }
-          }).addTo(mapInstance.current)
+          }).bindPopup(`<p>${geojson.data.properties.propertyna}</p>`).addTo(mapInstance.current)
+
+          // Zoom the map in to fit the bounds of the park
+          mapInstance.current.fitBounds(parkLayer.getBounds())
         }
+        setPark(geojson.data)
       })
       .catch(err => setParkError("Sorry, no matching park was found. Please, try again."))
   }
@@ -51,7 +45,10 @@ const ParkDetailMap = () => {
       'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: osmAttribution
     }).addTo(mapInstance.current)
+    
+    // Get park's GeoJSON data to add to the map
     getParkData()
+
     return () => {
       // Cleanup when the component unmounts
       mapInstance.current.remove()
@@ -62,7 +59,7 @@ const ParkDetailMap = () => {
 
   return (
     <>
-     <h3 className='text-center'>{parkLink}</h3> 
+     {park.id ? (<h3 className='text-center'>{park.properties.propertyna}</h3>):(<h3> {parkError}</h3>)} 
      <div ref={mapContainer} style={{height:'85vh', width:'95vw'}}></div>
     </>
   )
