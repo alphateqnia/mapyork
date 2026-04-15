@@ -16,7 +16,7 @@ const CategoryDetail = () => {
         setCategory(response.data)
         console.log(`category: ${Object(category)}`)
       })
-      .catch(err => setCategoryError(err))
+      .catch(err => setCategoryError('No matching blog category was found. Try again.'))
   }
 
   let getCategoryPosts = function(){
@@ -38,8 +38,8 @@ const CategoryDetail = () => {
   },[])
 
   return (
-    <>
-      {category ? (
+    <div className='grid grid-cols-1 sm:grid-cols-2 justify-start'>
+      {category.name ? (
         <>
           <div>
             <h1> {category.name} </h1>
@@ -48,11 +48,11 @@ const CategoryDetail = () => {
         </>
       ):(
         <>
-          <h3 className='text-red-500'> {categoryError}</h3>
+          <h3 className='text-red-500 my-3 justify-start'> {categoryError}</h3>
         </>
       )}
 
-      {posts.length > 0 ?(
+      {category.name && posts.length > 0 ?(
         <>
           <p>List of posts in {categoryLink} category: {posts.length}</p>
           <ul className='text-left my-3'>
@@ -65,10 +65,10 @@ const CategoryDetail = () => {
         </>
       ):(
         <>
-          <p> {postsError} </p>
+          <p className='justify-start text-red-400'> {postsError} </p>
         </>
       )}
-    </>
+    </div>
   )  
 }
 

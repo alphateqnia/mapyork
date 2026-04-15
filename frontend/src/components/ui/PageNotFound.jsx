@@ -2,7 +2,12 @@ import React from 'react'
 
 const PageNotFound = () => {
   return (
-    <div>PageNotFound</div>
+    <div classsName="">
+      <h3 className='text-red-400'> Page Not Found</h3>
+      <section>
+
+      </section>
+    </div>
   )
 }
 

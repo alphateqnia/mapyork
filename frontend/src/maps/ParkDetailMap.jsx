@@ -20,7 +20,7 @@ const ParkDetailMap = () => {
                 fillColor: 'green',
                 color: 'white',
                 opacity: 3,
-                dashArray: 4,
+                dashArray: '4',
                 fillOpacity: 0.5
               }
             }
