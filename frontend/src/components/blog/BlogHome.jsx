@@ -24,24 +24,29 @@ const BlogHome = () => {
   
   return (
     <>
-      <div>
         {categories.length > 0 ? (
-          <div className='text-left'>
-            <h3 className="text-center"> Blog Categories</h3>
+          <>
+          <h3 className="text-center mb-3"> Blog Categories</h3>
+          <div className='grid grid-cols-2 gap-1'>
             {categories.map((category) => (
-              <p key={category.link}>
-                <a href={`blog/${category.link}`} className="">
-                  {category.name}
-                </a>
-              </p>
+              <div key={category.link} className='bg-gray-300 rounded p-3'>
+                <h3 className='text-center'>
+                  <a href={`blog/${category.link}`} className="">
+                    {category.name}
+                  </a>
+                </h3>
+                <p>
+                  {category.desc}
+                </p>
+              </div>
             ))}
           </div>
+          </>
         ):(
           <>
             <p> {categoriesError} </p>
           </>
         )}
-      </div>
     </>
   )
 }
