@@ -42,8 +42,8 @@ const CategoryDetail = () => {
       {category.name ? (
         <>
           <div>
-            <h1> {category.name} </h1>
-            <p> {category.desc}</p>
+            <h2 className='text-center font-semibold'> {category.name} </h2>
+            <p> {category.desc} </p>
           </div>
         </>
       ):(
@@ -54,13 +54,12 @@ const CategoryDetail = () => {
 
       {category.name && posts.length > 0 ?(
         <>
-          <p>List of posts in {categoryLink} category: {posts.length}</p>
-          <ul className='text-left my-3'>
-          {posts.map(post => (
-            <li key={post.link}>
-              <a href={`${categoryLink}/${post.link}`}>{post.title}</a>
-            </li>
-          ))}
+          <ul className='my-3'>
+            {posts.map(post => (
+              <li key={post.link}>
+                <a href={`${categoryLink}/${post.link}`} className='font-semibold'>{post.title}</a>
+              </li>
+            ))}
           </ul>
         </>
       ):(

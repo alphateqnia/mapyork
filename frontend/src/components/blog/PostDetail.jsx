@@ -28,7 +28,7 @@ const PostDetail = () => {
     <div>
       {post ? (
         <>
-          <h3 className='font-semibold mb-3'> {post.title}</h3>
+          <h3 className='text-center font-semibold mb-3'> {post.title}</h3>
           <div className="text-left">
             {parse(post.body)}
           </div>
