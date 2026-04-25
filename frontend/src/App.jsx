@@ -19,7 +19,7 @@ function App() {
   return (
       <Router>
         <Header/>
-        <div className='flex-grow bg-blue-300'>
+        <section className='flex-grow px-3'>
           <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/blog" element={<BlogHome/>} />
@@ -33,7 +33,7 @@ function App() {
               <Route path="/blog/:categoryLink/:postLink" element={<PostDetail />} />
               <Route path="*" element={<PageNotFound />} />
             </Routes>
-        </div>
+        </section>
         <Footer/>
       </Router>
   )
