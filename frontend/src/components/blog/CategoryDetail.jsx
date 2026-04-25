@@ -38,7 +38,7 @@ const CategoryDetail = () => {
   },[])
 
   return (
-    <div className='grid grid-cols-1 sm:grid-cols-2 justify-start'>
+    <div className='px-3'>
       {category.name ? (
         <>
           <div>

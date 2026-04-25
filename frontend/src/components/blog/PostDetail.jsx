@@ -25,7 +25,7 @@ const PostDetail = () => {
   }, [])
 
   return (
-    <div>
+    <div className='px-3'>
       {post ? (
         <>
           <h3 className='text-center font-semibold mb-3'> {post.title}</h3>
