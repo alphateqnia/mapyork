@@ -1,5 +1,4 @@
 import {BrowserRouter as Router, Routes, Route} from 'react-router-dom'
-import './App.css'
 import 'leaflet/dist/leaflet.css'
 import Header from './components/ui/Header'
 import Footer from './components/ui/Footer'
@@ -18,25 +17,25 @@ import PageNotFound from './components/ui/PageNotFound'
 function App() {
 
   return (
-    <>
       <Router>
         <Header/>
+        <div className='flex-grow bg-blue-300'>
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/blog" element={<BlogHome/>} />
-            {/* <Route path="/boroughs" element={<BoroughList />} /> */}
-            {/* <Route path="/parks" element={<ParkList />} /> */}
-            <Route path="/libraries" element={<LibraryList />} />
-            <Route path="/boroughs/:boroughLink" element={<BoroughDetail />} />
-            <Route path="/parks/:parkLink" element={<ParkDetail />} />
-            <Route path="/libraries/:libraryLink" element={<LibraryDetail />} />
-            <Route path="/blog/:categoryLink" element={<CategoryDetail />} />
-            <Route path="/blog/:categoryLink/:postLink" element={<PostDetail />} />
-            <Route path="*" element={<PageNotFound />} />
-          </Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/blog" element={<BlogHome/>} />
+              {/* <Route path="/boroughs" element={<BoroughList />} /> */}
+              {/* <Route path="/parks" element={<ParkList />} /> */}
+              <Route path="/libraries" element={<LibraryList />} />
+              <Route path="/boroughs/:boroughLink" element={<BoroughDetail />} />
+              <Route path="/parks/:parkLink" element={<ParkDetail />} />
+              <Route path="/libraries/:libraryLink" element={<LibraryDetail />} />
+              <Route path="/blog/:categoryLink" element={<CategoryDetail />} />
+              <Route path="/blog/:categoryLink/:postLink" element={<PostDetail />} />
+              <Route path="*" element={<PageNotFound />} />
+            </Routes>
+        </div>
         <Footer/>
       </Router>
-    </>
   )
 }
 
